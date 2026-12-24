@@ -2,12 +2,14 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,mathtools,amsthm,microtype}
+\usepackage{ae,amsmath,amssymb,mathtools,amsthm,microtype}
+\renewcommand{\ttdefault}{lmtt}
+\DeclareFontFamilySubstitution{TS1}{aer}{lmr}
 \usepackage{booktabs,tabularx,array,ragged2e,upquote,listings,tikz}
 \usepackage[left=23mm,right=23mm,top=22mm,bottom=22mm,footskip=28pt]{geometry}
 \usepackage[unicode,hidelinks]{hyperref}
 \usetikzlibrary{arrows.meta,positioning,calc}
-\hypersetup{pdfauthor={Cristóbal Adolfo Cortés-Monroy Vicencio},pdftitle={SupraTransformer and Quantum Artificial Superintelligence: Certified Representation Expansion, Non-Compensatory Verification, and Coherent Recovery Under a Common Witness},pdfsubject={Certified Representation Expansion, Non-Compensatory Verification, and Coherent Recovery Under a Common Witness},pdflang={en},pdfdisplaydoctitle=true,bookmarksopen=true}
+\hypersetup{pdfauthor={Cristóbal Adolfo Cortés-Monroy Vicencio},pdftitle={SupraTransformer and Quantum Artificial Superintelligence: Certified Representation Expansion, Non-Compensatory Verification, and Coherent Recovery Under a Common Witness},pdfsubject={v2.0.0. Continuous scaling and universal quantum circuits. Certified Representation Expansion, Non-Compensatory Verification, and Coherent Recovery Under a Common Witness},pdflang={en},pdfdisplaydoctitle=true,bookmarksopen=true}
 \raggedbottom
 \pagestyle{plain}
 \setlength{\parskip}{4pt plus 1pt}
@@ -31,6 +33,7 @@
 \theoremstyle{named}
 \newtheorem*{theorem}{Theorem}
 \newtheorem*{proposition}{Proposition}
+\newtheorem*{lemma}{Lemma}
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}
 \newcommand{\op}[1]{\operatorname{#1}}\newcommand{\gate}[1]{\mathsf{#1}}
@@ -47,7 +50,7 @@
 \lstset{language=Python,basicstyle=\ttfamily\fontsize{9.1}{10.3}\selectfont,columns=fullflexible,keepspaces=true,showstringspaces=false,upquote=true,breaklines=false,keywordstyle=\bfseries,commentstyle=\itshape,stringstyle={},aboveskip=7pt,belowskip=5pt}
 \title{\LARGE\bfseries SupraTransformer and Quantum\\Artificial Superintelligence\\[6pt]\large\mdseries Certified Representation Expansion, Non-Compensatory Verification,\\and Coherent Recovery Under a Common Witness}
 \author{Cristóbal Adolfo Cortés-Monroy Vicencio\\[3pt]\small Scientific Director, XIMIOX LAB, Málaga, Spain\\\small ORCID \href{https://orcid.org/0009-0008-8003-1398}{0009-0008-8003-1398}}
-\date{\small 24 December 2026}
+\date{\small v2.0.0 \enspace $\cdot$ \enspace 24 December 2026}
 \begin{document}
 \setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
 \pdfbookmark[0]{Abstract}{abstract}
@@ -65,6 +68,8 @@ The Transformer of Vaswani et al.\ (2017) adjusts attention weights to the input
 In the framework of \textbf{quantum artificial superintelligence}, a common witness couples the refined observation to a reversible logical operation and its recovery. With a freely chosen observable, we construct a Hermitian generator for every traceless Hermitian response in finite dimension. A scalar syndrome condition gives exact coherent recovery for channels with Kraus operators in the specified error space, including correlated errors. A two-bit construction exhibits the full witness.
 
 In two exhaustive finite tasks, optimized attention reaches $75\%$ and $50\%$ with incomplete observations. With the selected probe, both attention and the compiled program reach $100\%$. All 48 protected outputs are preserved.
+
+With 804 parameters and 72 updates, an adaptive probe raises held-out accuracy from $75\%$ to $100\%$, matching direct access. A seven-qubit circuit recovers every matrix unit exactly under a 32-operator noise channel.
 \end{abstract}
 \sub{The smallest example}
 Let the sensor report how many ones occur in a pair of bits. The task is to recover the first bit. Two inputs suffice to expose the obstruction.
@@ -789,7 +794,7 @@ C&Initial and refined task counts&8 and 16\\
 \end{tabularx}\endgroup
 
 \sub{8.3\quad Reproducing the finite calculations}
-{\small \noindent\texttt{python3 verify\_supratransformer\_quantum\_superintelligence.py}}
+{\small \noindent\texttt{python3 verify\_supratransformer\_quantum\_superintelligence\_v2.py}}
 
 The runner captures the outputs of the five listings in A--C and checks the discrete results. Test D in Section 9 adds optimization and the transaction cycle. The runner reports each verdict and the overall outcome. The options \texttt{-json} and \texttt{--json} emit the Python version, program digest, results, measured residual and experimental table. Execution requires enabled assertions. On success the last line reads \texttt{ALL PASS}.
 
@@ -938,6 +943,293 @@ The thirteen checks in Table 2 operate on a single candidate. They test binary t
 In each task missing authority yields \texttt{HOLD}. Denial, a false anchor, a stale version, a removed term or damage to an old function yields \texttt{ROLLBACK}. Both valid candidates yield \texttt{COMMIT}. The persistent memory records the gate vector, probe, version and digests. Reloading the serialized state gives $24/24$ target outputs and $0/48$ changes to protected outputs, a regression rate of $0\%$.
 \sub{9.8\quad Interpretation}
 With $T^+$, both the fitted head and the compiled program reach $100\%$. The controlled comparison identifies access to the separating coordinate as the source of the accuracy gain. SupraTransformer additionally identifies that coordinate, compiles the new function and verifies preservation. The measured outcome is exact performance on the enumerated inputs. Transfer to unseen inputs is a separate prediction problem.
+\start{10}{}{Continuous fibers and compositional prediction}
+\sub{10.1\quad A hidden order in a real-valued input}
+A sensor reports the magnitude of a delay between two operations. Its sign determines which operation occurs first. Test E asks whether an intermediate representation can identify the missing measurement and use it on previously unseen inputs. The two operations are negation $n(x)=-x$ and translation $h_t(x)=x+t$. For an input $(s,t,r)$ with $r\ne0$ define
+\[
+ u(s,t,r)=\begin{cases}h_t(n(s))&r>0,\\ n(h_t(s))&r<0,\end{cases}
+ \qquad y=\mathbf 1\{u>0\},\qquad T(s,t,r)=(s,t,|r|).
+\]
+Reversing the order changes $u$ by $2t$ up to sign. The two outputs straddle zero precisely when $|t|>|s|$, away from ties. For instance, $s=0.174$, $t=0.798$ and $r=\pm0.834$ give responses $0.624$ and $-0.972$ under the same reading. A change in measurement can resolve this pair.
+\sub{10.2\quad Construction of three disjoint samples}
+For each $k$, form two magnitudes $\ell_k=0.16+0.007k$ and $h_k=0.78+0.009k$. Assign them to $(|s|,|t|)$ in both orders. Use $|r|=0.80+0.017k$ and all eight independent sign triples. The resulting sixteen rows have equal weight. The delay magnitude identifies the grid index, so disjoint index sets ensure disjoint inputs.
+\begin{center}
+\begin{tabular}{@{}llrl@{}}\toprule
+Sample & Indices $k$ & Rows & Use\\\midrule
+Training & $1,5,9,13$ & 64 & Fit and probe selection\\
+Validation & $3,11$ & 32 & Transaction checks\\
+Test & $2,4,\ldots,16$ & 128 & Frozen evaluation\\\bottomrule
+\end{tabular}\end{center}
+\begin{theorem}[Theorem E.1. Sharp ceiling under the original sensor]
+On each sample the maximum accuracy of a classifier measurable with respect to $T$ is $3/4$. The refined observation $(T,r)$ admits an exact decision.
+\end{theorem}
+\begin{proof}
+Each index gives eight fibers of two rows. In four fibers $|s|>|t|$ and $-s$ determines both signs. In the other four, exactly one label is positive. The largest correct count per index is $4\cdot2+4\cdot1=12$. Choosing the majority label in each fiber attains this bound. With the new observation the decision is $\mathbf1\{-s+\operatorname{sgn}(r)t>0\}$.
+\end{proof}
+The test contains 96 rows between training extrema and 32 beyond the upper endpoint. The truth rule above generates a check independent of the fitted classifier.
+
+\sub{10.2.1\quad Continuous counterpart}
+The same bound follows without a grid whenever the order sign is conditionally fair given $(s,t,|r|)$ and $\Pr(|t|=|s|)=0$. The optimal risk is
+\[
+ \inf_f\Pr\{f(T)\ne y\}=\tfrac12\Pr\{|t|>|s|\}.
+\]
+Conditionally on $T$, the label is either deterministic or a fair bit, exactly on the two regions in the proof. Exchangeable magnitudes give risk $1/4$.
+
+\nextp{Eattention}{Two layers and a protected subspace}
+\sub{10.3\quad Model and budget}
+All three models use two tokens in $\mathbb R^8$. Two fixed coordinates carry old values, and a dedicated coordinate receives a physical measurement between layers. The initial column vectors are
+\[
+ x_1=(s,t,|r|,1,0,0,0,0)^\top,\qquad x_2=(t,s,|r|,0,1,0,0,0)^\top .
+\]
+At layer $l\in\{0,1\}$ let $J_l$ have columns $e_3,\ldots,e_{7+l}$ from the standard basis. Each of $Q_l,K_l,V_l$ has shape $8\times8$. Split each projection into two four-dimensional heads. For head $h$ the vector $q_{ih}$ is the corresponding block of $Q_lx_i$, and likewise for keys and values. With $\sigma(a)=(1+e^{-a})^{-1}$ the two-token softmax gives
+\[
+ p_{ih}=\sigma\!\left(\frac{q_{ih}^{\top}(k_{1h}-k_{2h})}{\sqrt4}\right),\qquad
+ m_i=\bigoplus_{h=1}^{2}\left[p_{ih}v_{1h}+(1-p_{ih})v_{2h}\right].
+\]
+\[
+ y_i^{(l)}=x_i+J_lO_lm_i,\qquad
+ z_i^{(l)}=y_i^{(l)}+J_l B_l\tanh(A_l y_i^{(l)}).
+\]
+The first layer passes $z_1^{(0)}+p(r)e_8$ and $z_2^{(0)}$ to the second. Here $p$ is a sensor program. The final logit is $a=w^\top z_1^{(1)}$. Prediction uses $a\ge0$ and the per-row loss is $\max(a,0)-ya+\log(1+e^{-|a|})$. For $m=5+l$ the maps $O_l,A_l,B_l$ have shapes $m\times8$, $12\times8$ and $m\times12$. The parameter count is
+\[
+ \sum_{m=5}^6 (3\cdot8^2+8m+96+12m)+8=388+408+8=804.
+\]
+\begin{lemma}[Lemma E.2. Exact preservation for all parameter values]
+Let $P$ retain coordinates one and two. For any sensor program and any finite real input, $Pz_1^{(1)}=(s,t)^\top$. Every old program $f\circ P$ therefore retains its value.
+\end{lemma}
+\begin{proof}
+Since $PJ_l=0$ and $Pe_8=0$, applying $P$ to each residual update and to the insertion gives the projected input. Compose the equalities and then apply $f$.
+\end{proof}
+\sub{10.4\quad Optimization}
+Each run starts from seed 240126 and makes 72 full-batch Adam updates with learning rate $0.012$, moments $(0.9,0.999)$, bias correction and $\epsilon=10^{-8}$. A centered difference with step $10^{-5}$ checks one direction in each of the 13 matrices on the first training row with the signed probe. The largest absolute derivative discrepancy is $2.665\times10^{-11}$ after rounding.
+
+For the mean gradient $G_j$ at update $j$, start with $m_0=v_0=0$ and compute elementwise
+\begin{align*}
+ m_j&=0.9m_{j-1}+0.1G_j,\qquad v_j=0.999v_{j-1}+0.001G_j^2,\\
+ \theta_j&=\theta_{j-1}-0.012\,
+ \frac{m_j/(1-0.9^j)}{\sqrt{v_j/(1-0.999^j)}+10^{-8}} .
+\end{align*}
+The common initialization and identical first twelve updates give equal checkpoint hashes in the coarse and adaptive runs.
+
+\nextp{Edetector}{From a gradient conflict to a new measurement}
+\sub{10.5\quad Local geometry of the obstruction}
+\begin{definition}[Continuous Fiber Obstruction Detector]
+For sample $i$, let $z_i$ be its first token at the interlayer boundary after insertion. Differentiate its loss with respect to that token, holding its second token fixed, to obtain $g_i$. For a fixed checkpoint $\theta$, radius $\tau>0$ and sensor $p$, the detector returns
+\[
+ D_\tau(\theta,p)=\{(i,j):i<j,\ \|z_i-z_j\|_2<\tau,\quad g_i^\top g_j<0\}.
+\]
+\end{definition}
+\begin{lemma}[Lemma E.3. First-order interference]
+For a detected pair, translating both tokens by $-\eta g_i$ decreases the first loss and increases the second for all sufficiently small $\eta>0$. If two entire readings coincide, opposite binary labels and a nonzero common logit gradient imply detection for every $\tau>0$.
+\end{lemma}
+\begin{proof}
+The directional derivatives at zero are $-\|g_i\|^2$ and $-g_j^\top g_i$. They have strict opposite signs. At identical readings with opposite labels, the gradient inner product equals $-\sigma(a)(1-\sigma(a))\|\nabla_z a\|^2$. The zero distance then supplies the other predicate.
+\end{proof}
+Positive distance identifies a local optimization conflict. Exact impossibility follows from an equality of observations and a difference of targets, as in SCF-01. A stationary logit can conceal an exact collision from the gradient criterion.
+\sub{10.6\quad Continuous CRI-$\Omega$ and the compiler}
+After update 12, freeze the weights for the search. Scan $\binom{64}{2}=2016$ training pairs per candidate at $\tau=0.1$. Starting from $p=0$, choose the member of $\{|r|,r\}$ with fewest conflicts. The expansion compiler adds the selected real-valued read to $L$ as a term of $L^+$ and writes it into the vacant eighth direction.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[unit] (z) at (0,0) {$z\in e_8^\perp$};
+\node[unit] (a) at (4,0.55) {$z+|r|e_8$};
+\node[unit] (b) at (4,-0.55) {$z+r e_8$};
+\node[unit] (c) at (8,-0.55) {$L^+\ \longrightarrow\ \mathrm{CRAS}$};
+\node[unit] (e) at (11.7,-.55) {POMA};
+\draw[flow] (z)--(a);\draw[flow] (z)--(b);\draw[flow] (b)--node[above,font=\small] {$0$} (c);\draw[flow] (c)--(e);
+\node[right,font=\small] at (a.east) {$|D_\tau|=22$};
+\node[below,font=\small] at (z.south) {$|D_\tau|=34$};
+\end{tikzpicture}
+\end{center}
+\figcap{6}{Of the initial 34 pairs, 16 coincide and 18 have positive distance. Signed delay separates the opposite orders by $2|r|$ in the new direction. All three counts use the same weights.}
+
+\begin{proposition}[E.4. Necessary separation at positive margin]
+For opposite labels, let $Z_i,Z_j$ include every token available to the remaining network. If its logit is $K$-Lipschitz, $K>0$, and both signed margins are at least $m>0$, then $\|Z_i-Z_j\|_2\ge 2m/K$.
+\end{proposition}
+\begin{proof}
+The two logits differ by at least $2m$ and at most $K\|Z_i-Z_j\|_2$. This criterion concerns the full representation. The detector uses a single token to screen candidates.
+\end{proof}
+
+\nextp{Eresults}{Transaction and held-out accuracy}
+\sub{10.7\quad A decision before the test sample is opened}
+Training continues with the signed sensor for 60 updates, retaining both Adam moments. The CRAS decision takes the minimum of thirteen values. The following predicates concern one candidate and one validation set.
+\begingroup\small
+\par\noindent\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+Gate & Evidence required for promotion\\\midrule
+TYPE & Eight coordinates and finite weights.\\
+EXPR & An admitted sensor and its assigned eighth coordinate.\\
+OBS & Zero selected training conflicts at search and zero validation conflicts at exit.\\
+REAL & The 804 parameters and the 72nd update in the trajectory.\\
+CAP & All 32 validation labels predicted correctly.\\
+COMP & Matching digests for the weights and the complete proposed program.\\
+VER & The exact prior state and the next sequential version.\\
+SOUND & Agreement of composition, the independent sign formula and predictions.\\
+ROBUST & Correct decisions at both $r-0.01$ and $r+0.01$ for every validation row.\\
+SAFE & An unchanged prior state and delay magnitudes above the perturbation.\\
+AUTH & Equality with the local sandbox authority identifier.\\
+NR & Exact replay of both protected coordinates against input and baseline.\\
+ANCHOR & Contract digest and reproducible initialization at its root.\\\bottomrule
+\end{tabularx}\par\endgroup
+Missing authority gives $\HD$. Denial, stale parentage and anchor corruption each give $\RB$. The valid vector gives $\CR$. POMA serializes the version, parent digest, decision, probe and weights. The runner restores this state before constructing the test sample and checks its digest again after inference.
+\sub{10.8\quad Equal parameter and update budgets}
+\tablecap{8}{Test E. Cross-entropy in nats and changes to the two protected outputs.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Measurement & Correct & Accuracy & Loss & Changes\\\midrule
+$|r|$ only & $96/128$ & $75\%$ & 0.34698079 & $0/256$\\
+$r$ from step 1 & $128/128$ & $100\%$ & 0.00000234 & $0/256$\\
+$r$ selected after step 12 & $128/128$ & $100\%$ & 0.00260106 & $0/256$\\\bottomrule
+\end{tabular}\end{center}
+The gain of 25 percentage points tracks access to order. Direct access reaches the same accuracy with lower loss. The adaptive run additionally performs sensor selection and validation, whose cost falls outside the 72 gradient updates. Each comparison uses one deterministic initialization on the specified grid.
+\start{11}{}{Universal circuits and coherent recovery}
+\sub{11.1\quad A concrete realization of the common witness}
+Test F fixes an encoder, a physical lift, a noise channel and a recovery instrument on the same seven wires. A reference qubit retains the phase information needed to test an entangled input. The elementary matrices in the computational basis are
+\[
+ H=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\quad
+ S=\begin{pmatrix}1&0\\0&i\end{pmatrix},\quad
+ T=\begin{pmatrix}1&0\\0&(1+i)/\sqrt2\end{pmatrix},\quad
+ \mathrm{CNOT}=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix}.
+\]
+Here $T$ denotes the phase gate. The first argument of the controlled gate is the control. A circuit over this universal alphabet specifies a finite word. Exactness below concerns each implemented word, including the time sequence $H,S,T,H$, with product $U=HTSH$.
+\sub{11.2\quad Seven-qubit stabilizer code}
+Let $D$ be the span over $\mathbb F_2$ of the three rows of $M$. Reading each column with the first row as the low bit gives the integers $1,\ldots,7$. Write $\mathbf j$ for the all-ones vector. The Steane code has isometry $V$ given by
+\[
+ M=\begin{pmatrix}1&0&1&0&1&0&1\\0&1&1&0&0&1&1\\0&0&0&1&1&1&1\end{pmatrix},
+ \qquad V\ket b=8^{-1/2}\sum_{d\in D}\ket{d+b\mathbf j}.
+\]
+\begin{lemma}[Lemma F.1. Code space and physical lift]
+The six stabilizers $X^{M_i},Z^{M_i}$ fix precisely the range of $V$. A circuit $C$ with three Hadamards followed by 32 controlled gates satisfies $C\ket{b,0^6}=V\ket b$. For any single-qubit unitary $U$, $\widetilde U=C(U\otimes I_{64})C^\dagger$ satisfies $\widetilde U V=VU$ in logical-first tensor order.
+\end{lemma}
+\begin{proof}
+Each row has weight four and any two distinct rows meet twice. Thus $D$ is self-orthogonal and perpendicular to $\mathbf j$. The $X$ operators permute each coset and every $Z$ phase is one. The six independent constraints leave dimension two, spanned by the disjoint cosets. Apply $H$ to three ancillas and implement the binary matrix with columns $(\mathbf j,M_1^\top,M_2^\top,M_3^\top,e_1,e_2,e_4)$. Appendix F2 reduces it to $I_7$ by row additions. Reversing these operations implements the desired map. Substitution cancels $C^\dagger C$ in the lift.
+\end{proof}
+
+\sub{11.2.1\quad Composition of circuit words}
+For a sequence $U_1,\ldots,U_m$, the product of the individual lifts telescopes to $C((U_m\cdots U_1)\otimes I)C^\dagger$. The implementation checks the two columns of $V$ for each of $H,S,T$ and for the composite. Decoding, applying the four gates and encoding costs $35+4+35=74$ elementary gates after state preparation. The specified noise acts at the output of this circuit.
+
+\nextp{Fnoise}{A correlated Pauli channel with explicit branches}
+\sub{11.3\quad Resolving the physical space by syndrome}
+Set $X_0=Z_0=I$. For $a,b\in\{0,\ldots,7\}$ let $P_{ab}=X_aZ_b$ for distinct indices, $P_{00}=I$ and $P_{aa}=Y_a=iX_aZ_a$ for $a>0$. Physical indices are one-based here. The implementation subtracts one for wire addresses. Define $W_s=P_s V$ for $s=(a,b)$.
+\begin{lemma}[Lemma F.2. Orthogonal error sectors]
+The 64 isometries satisfy $W_s^\dagger W_t=\delta_{st}I_2$ and $\sum_s W_sW_s^\dagger=I_{128}$.
+\end{lemma}
+\begin{proof}
+Moving $X_a$ through the three $Z$ checks produces the bits of column $a$ of $M$, with zero for the identity. Moving $Z_b$ through the $X$ checks gives column $b$. Different pairs have opposite eigenvalues for at least one Hermitian check, hence orthogonal images. Unitarity of $P_s$ preserves both logical inner products. Their dimensions sum to $64\cdot2=128$.
+\end{proof}
+\sub{11.4\quad The admissible set and its complement}
+With $a\oplus_7 1=1+(a\bmod 7)$, define the admitted labels by
+\begin{align*}
+ A_1&=\{(0,0)\}\cup\{(a,0),(0,a),(a,a):1\le a\le7\},\\
+ A_2&=\{(a,a\oplus_7 1):1\le a\le7\}\cup\{(a,a+2):1\le a\le3\},\\
+ A&=A_1\cup A_2,\qquad |A|=22+10=32 .
+\end{align*}
+This choice covers every single-site Pauli and ten specific two-site errors. For example, $X_1Z_2$ is admitted and $X_4 Z_1$ triggers an alarm. Their joint distribution is fixed by the Kraus operators
+\[
+ E_s=\frac{P_s}{\sqrt{32}}\ (s\in A),\qquad
+ \N(\rho)=\sum_{s\in A}E_s\rho E_s^\dagger,\qquad
+ \sum_{s\in A}E_s^\dagger E_s=\frac{32}{32}I_{128}.
+\]
+In particular, the joint weight on $X_4Z_1$ is zero although both corresponding single-site events carry positive weight. The simulation sums all branches, including the off-diagonal entries of each density matrix.
+
+\sub{11.4.1\quad Coherent combinations of error operators}
+For arbitrary operators $B_j=\sum_{s\in A}c_{js}P_s$, Lemma F.2 gives the scalar compression condition of Knill and Laflamme,
+\[
+ V^\dagger B_j^\dagger B_k V
+ =\sum_{s,t\in A}\overline{c_{js}}c_{kt} W_s^\dagger W_t
+ =\left(\sum_{s\in A}\overline{c_{js}}c_{ks}\right)I_2 .
+\]
+For example, $(X_1+iZ_2)/\sqrt2$ is unitary because $X_1$ and $Z_2$ commute and square to the identity. This operator coherently combines two admitted sectors. Its action falls under the next theorem. Table 9 evaluates the explicit 32-term mixture.
+
+\nextp{Frecovery}{Coherence, flags and a reference qubit}
+\sub{11.5\quad The recovery instrument}
+The accepted operation $\Rec_A$ and the flagged operation $\Rec_{\bar A}$ use complementary subsets of the same complete instrument. The outcome is a classical bit alongside the decoded qubit.
+\[
+ \Rec_B(\sigma)=\sum_{s\in B} W_s^\dagger\sigma W_s,\qquad
+ B=A,\bar A,\qquad \Enc(\rho)=V\rho V^\dagger .
+\]
+\begin{theorem}[Theorem F.3. Exact coherent recovery under a common witness]
+Fix $(V,\widetilde U,\{W_s\},A)$ as above. Let a trace-preserving channel have Kraus operators $K_j=\sum_{s\in A} c_{js}P_s$. Then, with any passive reference system,
+\[
+ (\Rec_A\circ\N\circ\Ad_{\widetilde U}\circ\Enc)\otimes\id
+   =\Ad_U\otimes\id,\qquad
+ (\Rec_{\bar A}\circ\N\circ\Ad_{\widetilde U}\circ\Enc)\otimes\id=0 .
+\]
+If all Kraus operators lie in the span of the complementary representatives, the flag probability is one.
+\end{theorem}
+\begin{proof}
+By Lemmas F.1 and F.2, $W_t^\dagger K_j\widetilde U V=c_{jt}U$ for $t\in A$ and zero otherwise. Compressing $\sum_jK_j^\dagger K_j=I$ by $V$ gives $\sum_{j,t}|c_{jt}|^2=1$. The accepted operation therefore maps every matrix unit $M_{ab}$ to $UM_{ab}U^\dagger$. Expand any joint operator in $M_{ab}\otimes B_{ab}$ and apply linearity. Exchanging the two index sets proves the last statement.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node (a) at (0,0) {$\rho$};
+\node (b) at (3,0) {$V\rho V^\dagger$};
+\node (c) at (7.1,0) {$VU\rho U^\dagger V^\dagger$};
+\node (d) at (11,0) {$\sigma$};
+\node (e) at (11,-1.65) {$U\rho U^\dagger$};
+\draw[flow](a)--node[above]{$\Enc$}(b);
+\draw[flow](b)--node[above]{$\Ad_{\widetilde U}$}(c);
+\draw[flow](c)--node[above]{$\N$}(d);
+\draw[flow](d)--node[right]{$\Rec_A$}(e);
+\draw[flow](a)|- node[pos=.64,above]{$\Ad_U$}(e);
+\end{tikzpicture}\end{center}
+\figcap{7}{Both paths give the same operator. Each map acts as the identity on the reference. The upper path inserts noise after the lifted circuit.}
+\sub{11.6\quad A logical fault with zero syndrome}
+The operator $X^{\otimes7}$ swaps the cosets, so $X^{\otimes7}V=VX$. It shares the identity syndrome. On a maximally entangled output its overlap with the ideal vector is $\Tr(X)/2=0$. The reference comparison detects this change while a syndrome-only rule necessarily treats the two cases alike.
+
+More generally, for an incoming density matrix $\sigma$, the flag probability is the weight of its support in the reserved sectors,
+\[
+ p_{\rm flag}=\Tr(\Pi_{\bar A}\sigma),\qquad
+ \Pi_{\bar A}=I_{128}-\sum_{s\in A}W_sW_s^\dagger .
+\]
+An input with support in both subspaces can give an intermediate probability. The deterministic alarm corresponds precisely to $p_{\rm flag}=1$.
+
+\nextp{Fresults}{Exact simulation and observed recovery}
+\sub{11.7\quad Sparse matrices with a shared denominator}
+Represent each entry of a matrix by $(a,b,c,d)\in\mathbb Z^4$ and store a common exponent $k$ for the matrix. Its value is
+\[
+ 2^{-k}\left[a+b\sqrt2+i(c+d\sqrt2)\right].
+\]
+The gate entries lie in this ring. Integer multiplication uses $(\sqrt2)^2=2$ and $i^2=-1$. Conjugation flips $c,d$. Zero entries drop out exactly. To compare two matrices the program cross-multiplies by the powers of two and checks all four integer components. The reported residual is the maximum entry magnitude after exact subtraction.
+\sub{11.8\quad Channel test and negative controls}
+For $M_{ij}=\ket i\bra j$ the simulator checks all four logical matrix units under the 32-branch mixture. On density operators it also verifies the trace at each stage and the squared fidelity $F(\rho,\sigma)=(\Tr\sqrt{\sqrt\rho\,\sigma\sqrt\rho})^2$. With a pure target this equals $\Tr(\rho\sigma)$. The mixed case has both matrices equal to $I_2/2$, with $F=\Tr(\rho\sigma)+2\sqrt{\det\rho\det\sigma}=1$.
+\tablecap{9}{Test F. Each nonzero accepted branch equals $1/32$ of its ideal output.}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Input & Cases & Max. residual & $F$\\\midrule
+$M_{00}, M_{01}, M_{10}, M_{11}$ & 4 & 0 & $\text{---}$\\
+$\ket{0},\ket{1}$ & 2 & 0 & 1.0\\
+$(\ket0+\ket1)/\sqrt2,\ (\ket0+i\ket1)/\sqrt2$ & 2 & 0 & 1.0\\
+$I_2/2$ & 1 & 0 & 1.0\\
+$(\ket{00}+\ket{11})/\sqrt2$ & 1 & 0 & 1.0\\\bottomrule
+\end{tabular}\end{center}
+The Bell calculation propagates a $256\times256$ density matrix with 6,592 nonzero entries after noise. Testing each representative separately gives 32 accepted recoveries and 32 unit-probability flags. The Gram test checks $128^2=16{,}384$ inner products. The bound on the reported residual is $10^{-14}$.
+\sub{11.9\quad Entangling two encoded blocks}
+Seven parallel controlled gates send the pair of coset elements $(d+a\mathbf j,e+b\mathbf j)$ to $(d+a\mathbf j,d+e+(a+b)\mathbf j)$. The change $(d,e)\mapsto(d,d+e)$ permutes $D^2$. Thus the logical action is controlled addition. The 14-wire calculation checks all four encoded columns and the Bell density matrix from a logical plus state and a logical zero.
+
+\nextp{jointEF}{Composition of the two extensions}
+\sub{11.10\quad A joint contract for order, control and recovery}
+For a compositional input $x=(s,t,r)$, let $b(x)$ be the label in Section 10. The reading $(T(x),r)$ determines this bit. Fix two logical words $U_0=I$ and $U_1=HTSH$. A classical controller selects a word according to the bit. Let $\omega_{LR}$ be any logical input with a reference. The joint output preserves the old readout and implements the chosen operation,
+\[
+ \mathcal J(x,\omega_{LR})=
+ \left((s,t),\ (\Ad_{U_{b(x)}}\otimes\id_R)(\omega_{LR})\right).
+\]
+\begin{theorem}[Theorem F.4. Composition on a certified domain]
+Let $B$ be any input set where the controller returns $b(x)$ exactly. Use the same $V$, syndrome spaces and recovery for both branches and let the post-circuit channel obey Theorem F.3. For every $x\in B$ and every $\omega_{LR}$, the physical implementation has output $\mathcal J(x,\omega_{LR})$ with acceptance probability one.
+\end{theorem}
+\begin{proof}
+Lemma E.2 fixes the first component independently of the selected bit. The controller hypothesis fixes the second component's word. Applying Theorem F.3 to that word gives the required channel on the joint state. Trace preservation fixes acceptance probability. The same argument holds conditionally for each input of a classical mixture.
+\end{proof}
+For the explicit sign rule the domain is every admissible triple with nonzero delay. For the trained adaptive controller Table 8 supplies a finite domain of 128 held-out inputs. Table 9 tests the circuit and the channel. The composition statement uses the two results through their shared bit interface.
+\sub{11.10.1\quad Cost of the two checks}
+For $n$ inputs in dimension $d$ and $q$ candidate readings, a direct search uses $q\binom n2$ pair comparisons at cost $O(qn^2d)$ after the gradients are available. The three readings in Test E require 6,048 comparisons at selection. For $m$ physical qubits a dense operator has $4^m$ entries. Appendix F stores only nonzero coefficients and compiles the lift on the two code columns. Its two-block test uses 64 basis terms per encoded computational column.
+
+\sub{11.11\quad Methods used in the extension}
+\begingroup\small
+\noindent D. P. Kingma and J. Ba. \emph{Adam: A Method for Stochastic Optimization}. International Conference on Learning Representations, 2015.\par
+\noindent A. M. Steane. \emph{Error Correcting Codes in Quantum Theory}. Physical Review Letters \textbf{77}, 793--797 (1996).\par
+\noindent E. Knill and R. Laflamme. \emph{Theory of quantum error-correcting codes}. Physical Review A \textbf{55}, 900--911 (1997).\par
+\noindent M. A. Nielsen and I. L. Chuang. \emph{Quantum Computation and Quantum Information}. Cambridge University Press, 2010.\par
+\endgroup
+
 \clearpage
 \pdfbookmark[0]{Diagnostic and quantum interfaces}{entry747}\section*{Diagnostic and quantum interfaces}
 An observed conflict selects a repair. The admissible instruments determine whether the repair is realizable, and the recovery map determines which logical operations survive the noise.\par
@@ -1066,7 +1358,10 @@ A1&Decisions and receipt corruption&Part I, A\\
 A2&Factorization, search, transcript laws and invariants&Part II, A\\
 B1&Boolean functions and trust anchors&Part I, B\\
 B2&Gate products, interactions, inversion and reversible gates&Part II, B\\
-C&Logical recovery and the joint witness&Part II, C\\\bottomrule
+C&Logical recovery and the joint witness&Part II, C\\
+D & Scaled dot-product attention vs. SupraTransformer & Section 9, Appendix D\\
+E & Continuous latent fiber detection and held-out generalization & Section 10, Appendix E\\
+F & Universal \{H, S, T, CNOT\} circuits and Steane recovery & Section 11, Appendix F\\\bottomrule
 \end{tabularx}\end{center}
 \sub{Authorship and access}
 Cristóbal Adolfo Cortés-Monroy Vicencio, scientific director, XIMIOX LAB, Málaga, Spain. ORCID \href{https://orcid.org/0009-0008-8003-1398}{0009-0008-8003-1398}. The public article is available under the \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International} license.
@@ -1624,4 +1919,707 @@ if __name__ == "__main__":
     print(json.dumps(test_d(), indent=2, allow_nan=False))
 \end{lstlisting}
 
+\clearpage
+\lstset{basicstyle=\ttfamily\fontsize{8.6}{9.7}\selectfont,breaklines=false,columns=fullflexible,keepspaces=true,commentstyle=\itshape}
+\clearpage\pdfbookmark[0]{E1. Data and initialization}{apE0}\section*{E1. Data and initialization}
+\begin{lstlisting}
+# E. Continuous two-token, two-layer Transformer. Standard library only.
+import math, json, hashlib
+from collections import Counter
+from itertools import product, combinations
+
+
+def e_hash(obj):
+    b = json.dumps(obj,sort_keys=True,separators=(",",":"),allow_nan=False)
+    return hashlib.sha256(b.encode("utf-8")).hexdigest()
+
+
+def e_domain(split):
+    # Disjoint magnitudes. The two orderings share the same unsigned delay.
+    grid = {"train":(1,5,9,13), "validation":(3,11),
+            "test":(2,4,6,8,10,12,14,16)}[split]
+    data = []
+    for k,a,b,flip in product(grid,(-1,1),(-1,1),(0,1)):
+        lo,hi = .16+.007*k,.78+.009*k
+        s,t = (a*lo,b*hi) if flip else (a*hi,b*lo)
+        for sign in (-1,1):
+            r = sign*(.80+.017*k)
+            # n(x)=-x and h(x)=x+t. The label is generated by composition.
+            n,h = lambda x:-x, lambda x:x+t
+            target = h(n(s)) if r>0 else n(h(s))
+            assert target != 0
+            data.append((s,t,r,int(target>0)))
+    return data
+
+
+def e_dot(a,b):
+    return sum(map(float.__mul__,a,b))
+
+
+def e_mv(W,x):
+    return [e_dot(row,x) for row in W]
+
+
+def e_back(W,x,d,G):
+    # Adjoint and parameter derivative of a matrix-vector product.
+    for row,u in zip(G,d):
+        for i,v in enumerate(x):
+            row[i] += u*v
+    return [e_dot(col,d) for col in zip(*W)]
+
+
+def e_init():
+    # Common deterministic initialization, including both heads.
+    model,seed = {}, 240126
+    for d,out in ((0,5),(1,6)):
+        for name,m,n in (("q",8,8),("k",8,8),("v",8,8),("o",out,8),
+                         ("a",12,8),("b",out,12)):
+            model[name+str(d)] = [[0.]*n for _ in range(m)]
+    model["read"] = [[0.]*8]
+    for W in model.values():
+        for row in W:
+            for i in range(len(row)):
+                seed = (1664525*seed+1013904223) % 2**32
+                row[i] = (seed/2**32-.5)*math.sqrt(6/len(row))
+    return model
+
+
+\end{lstlisting}
+\clearpage\pdfbookmark[1]{E2. Two attention heads and reverse mode}{apE1}\section*{E2. Two attention heads and reverse mode}
+\begin{lstlisting}
+def e_blank(model):
+    return {k:[[0.]*len(r) for r in W] for k,W in model.items()}
+
+
+def e_sig(z):
+    return 1/(1+math.exp(-z)) if z>=0 else math.exp(z)/(1+math.exp(z))
+
+
+def e_layer(M,x,layer):
+    suffix = str(layer)
+    W = lambda k:M[k+suffix]
+    q,k,v = [[e_mv(W(key),r) for r in x] for key in "qkv"]
+    weights,mixes,ys,hidden,out = [],[],[],[],[]
+    for i in range(2):
+        probs, mix = [],[]
+        for j in (0,4):
+            # Two-way softmax. The head dimension is four.
+            score = sum(q[i][l]*(k[0][l]-k[1][l]) for l in range(j,j+4))/2
+            p = e_sig(score)
+            probs.append(p)
+            mix.extend(p*v[0][l]+(1-p)*v[1][l] for l in range(j,j+4))
+        y = x[i][:]
+        for l,h in enumerate(e_mv(W("o"),mix),2):
+            y[l] += h
+        u = [math.tanh(z) for z in e_mv(W("a"),y)]
+        z = y[:]
+        for l,h in enumerate(e_mv(W("b"),u),2):
+            z[l] += h
+        weights.append(probs)
+        mixes.append(mix)
+        ys.append(y)
+        hidden.append(u)
+        out.append(z)
+    return out,(x,q,k,v,weights,mixes,ys,hidden)
+
+
+def e_adjoint(M,cache,dout,layer,G):
+    x,q,k,v,weights,mixes,ys,hidden = cache
+    start = str(layer)
+    def back(key,a,d):
+        key += start
+        return e_back(M[key],a,d,G[key])
+    dq,dk,dv = [[[0.]*8 for _ in range(2)] for _ in range(3)]
+    dx = []
+    for i in range(2):
+        active = slice(2,7+layer)
+        du = back("b",hidden[i],dout[i][active])
+        h = [a*(1-b*b) for a,b in zip(du,hidden[i])]
+        dy = [a+b for a,b in zip(dout[i],back("a",ys[i],h))]
+        dx.append(dy)
+        dm = back("o",mixes[i],dy[active])
+\end{lstlisting}
+\clearpage\pdfbookmark[1]{E3. Latent probe and loss}{apE2}\section*{E3. Latent probe and loss}
+\begin{lstlisting}
+        for j,p in zip((0,4),weights[i]):
+            idx = range(j,j+4)
+            ds = sum(dm[l]*(v[0][l]-v[1][l]) for l in idx)*p*(1-p)/2
+            for l in idx:
+                dv[0][l] += p*dm[l]
+                dv[1][l] += (1-p)*dm[l]
+                dq[i][l] += ds*(k[0][l]-k[1][l])
+                dk[0][l] += ds*q[i][l]
+                dk[1][l] -= ds*q[i][l]
+    for i in range(2):
+        for name,grad in zip("qkv",(dq,dk,dv)):
+            temp = back(name,x[i],grad[i])
+            for l in range(8):
+                dx[i][l] += temp[l]
+    return dx
+
+
+def e_probe(row,key):
+    return {"none":0.,"unsigned":abs(row[2]),"delay":row[2]}[key]
+
+
+def e_run(M,row,key,G=None):
+    s,t,r,y = row
+    x = [[s,t,abs(r),1.,0.,0.,0.,0.],[t,s,abs(r),0.,1.,0.,0.,0.]]
+    z,c0 = e_layer(M,x,0)
+    assert z[0][7]==z[1][7]==0.
+    z[0][7] = e_probe(row,key)
+    w,c1 = e_layer(M,z,1)
+    logit = e_dot(M["read"][0],w[0])
+    loss = max(logit,0)-y*logit+math.log1p(math.exp(-abs(logit)))
+    g = None
+    if G is not None:
+        dw = e_back(M["read"],w[0],[e_sig(logit)-y],G["read"])
+        grad_z = e_adjoint(M,c1,[dw,[0.]*8],1,G)
+        g = grad_z[0]
+        e_adjoint(M,c0,grad_z,0,G)
+    return loss,int(logit>=0),z[0],g,w[0][:2],logit
+
+
+\end{lstlisting}
+\clearpage\pdfbookmark[1]{E4. Adam and conflict detection}{apE3}\section*{E4. Adam and conflict detection}
+\begin{lstlisting}
+def e_fit(train,turn,key,steps=72,hook=None):
+    M = e_init()
+    mu,nu = e_blank(M),e_blank(M)
+    trace = []
+    for step in range(1,steps+1):
+        if hook is not None and step==turn+1:
+            key = hook(M)
+        use = key if step>turn else "none"
+        G = e_blank(M)
+        items = [e_run(M,row,use,G) for row in train]
+        if step in (1,turn+1,steps):
+            trace.append([step,use,math.fsum(r[0] for r in items)/len(items)])
+        for name,W in M.items():
+            m,v = mu[name],nu[name]
+            for i,w in enumerate(W):
+                for j in range(len(w)):
+                    a = G[name][i][j]/len(train)
+                    m[i][j] = .9*m[i][j]+.1*a
+                    v[i][j] = .999*v[i][j]+.001*a*a
+                    w[j] -= .012*(m[i][j]/(1-.9**step))/(
+                        math.sqrt(v[i][j]/(1-.999**step))+1e-8)
+    return M,trace
+
+
+def e_detect(M,data,key,tau):
+    items = [e_run(M,row,key,e_blank(M)) for row in data]
+    pairs = []
+    for i,j in combinations(range(len(items)),2):
+        dist = math.dist(items[i][2],items[j][2])
+        dot = e_dot(items[i][3],items[j][3])
+        if dist<tau and dot<0:
+            pairs.append((i,j,dist,dot))
+    return pairs
+
+
+def e_gradient_check(M,row):
+    # A directional derivative check over every matrix on a refined row.
+    G = e_blank(M)
+    e_run(M,row,"delay",G)
+    errors = {}
+    for key,W in M.items():
+        direction = [[math.cos(1+i*len(r)+j) for j in range(len(r))]
+                     for i,r in enumerate(W)]
+        exact = sum(e_dot(a,b) for a,b in zip(G[key],direction))
+        def value(h):
+            m = dict(M)
+            m[key] = [[x+h*u for x,u in zip(a,b)] for a,b in zip(W,direction)]
+            return e_run(m,row,"delay")[0]
+        fd = (value(1e-5)-value(-1e-5))/2e-5
+        errors[key] = abs(fd-exact)
+    assert max(errors.values())<1e-7
+    return errors
+
+
+\end{lstlisting}
+\clearpage\pdfbookmark[1]{E5. The observation compiler}{apE4}\section*{E5. The observation compiler}
+\begin{lstlisting}
+def e_scores(M,data,key):
+    rows = [e_run(M,row,key) for row in data]
+    return dict(n=len(rows),correct=sum(x[1]==y[3] for x,y in zip(rows,data)),
+                loss=math.fsum(x[0] for x in rows)/len(rows),
+                margin=min((2*y[3]-1)*x[5] for x,y in zip(rows,data)),
+                protected=[r[4] for r in rows],predictions=[r[1] for r in rows])
+
+
+def test_e():
+    train,val = e_domain("train"),e_domain("validation")
+    turn,steps,tau = 12,72,.1
+    init = e_init()
+    params = sum(len(r) for W in init.values() for r in W)
+    assert params==804
+    grad_errors = e_gradient_check(init,train[0])
+    contract = dict(width=8,heads=2,layers=2,parameters=params,steps=steps,
+                    train=e_hash(train),validation=e_hash(val),tau=tau,turn=turn,
+                    authority="sandbox-E",legacy=["identity_s","identity_t"],
+                    grammar=["none","unsigned","delay"],root=e_hash(init))
+    anchor = e_hash(contract)
+    pre = dict(version=0,events=[],contract=anchor,program="none")
+    prior = e_hash(pre)
+    obs = {}
+    def inspect(M):
+        obs["checkpoint"] = e_hash(M)
+        return "none"
+    base,bt = e_fit(train,turn,"none",steps,inspect)
+
+    def compiler(M):
+        assert e_hash(M)==obs["checkpoint"]
+        trials = {k:e_detect(M,train,k,tau) for k in contract["grammar"]}
+        counts = {k:len(v) for k,v in trials.items()}
+        exact = sum(d==0 for _,_,d,_ in trials["none"])
+        assert counts["none"]>exact>0
+        # Utility = conflicts removed. Choose a single new sensor.
+        choice = min(("unsigned","delay"),key=lambda k:counts[k])
+        assert counts[choice]==0
+        assert all(row[3]!=train[j][3] for i,j,_,_ in trials["none"]
+                   for row in [train[i]])
+        for row in train:
+            a = e_run(M,row,"none")[2]
+            b = e_run(M,row,choice)[2]
+            assert a[:7]==b[:7] and a[7]==0 and b[7]==e_probe(row,choice)
+        obs.update(counts=counts,exact=exact,pairs=trials["none"],choice=choice)
+        return choice
+
+    model,mt = e_fit(train,turn,"none",steps,compiler)
+    selected = obs["choice"]
+\end{lstlisting}
+\clearpage\pdfbookmark[1]{E6. Thirteen checks and a transaction}{apE5}\section*{E6. Thirteen checks and a transaction}
+\begin{lstlisting}
+    # A third, independently fitted model has the signed sensor from step 1.
+    full,ft = e_fit(train,0,"delay",steps)
+    assert selected=="delay"
+    probe = dict(slot=7,source=selected,version=1,base=prior,weights=e_hash(model))
+    witness = e_hash(probe)
+    reference = [[r[0],r[1]] for r in val]
+    def gates(M,prog,auth,root):
+        key = prog["source"]
+        q = e_scores(M,val,key)
+        clean = all(math.isfinite(x) for W in M.values() for r in W for x in r)
+        alt = [int(-a+math.copysign(1.,r)*b>0) for a,b,r,_ in val]
+        # Fixed perturbations of the physical delay leave the order invariant.
+        robust = all(e_run(M,(a,b,r+dr,y),key)[1]==y
+                     for a,b,r,y in val for dr in (-.01,.01))
+        conditions = {
+          "TYPE":all(len(e_run(M,x,key)[2])==8 for x in val) and clean,
+          "EXPR":key in contract["grammar"][1:] and prog["slot"]==7,
+          "OBS":obs["counts"][key]==0 and not e_detect(M,val,key,tau),
+          "REAL":sum(len(r) for W in M.values() for r in W)==params
+                 and mt[-1][0]==steps,
+          "CAP":q["correct"]==len(val),
+          "COMP":prog["weights"]==e_hash(M) and e_hash(prog)==witness,
+          "VER":prog["base"]==e_hash(pre) and prog["version"]==pre["version"]+1,
+          "SOUND":alt==q["predictions"] and alt==[x[3] for x in val],
+          "ROBUST":robust,
+          "SAFE":e_hash(pre)==prior and all(abs(x[2])>.01 for x in val),
+          "AUTH":auth==contract["authority"],
+          "NR":q["protected"]==reference==e_scores(base,val,"none")["protected"],
+          "ANCHOR":root==anchor==e_hash(contract) and contract["root"]==e_hash(e_init())}
+        flags = {k:1 if v else -1 for k,v in conditions.items()}
+        if auth is None:
+            flags["AUTH"] = 0
+        return flags,{-1:"ROLLBACK",0:"HOLD",1:"COMMIT"}[min(flags.values())]
+
+    verdicts = [gates(model,op,au,rt)[1] for op,au,rt in
+                [(probe,None,anchor),(probe,"denied",anchor),
+                 (dict(probe,base="stale"),"sandbox-E",anchor),
+                 (probe,"sandbox-E","invalid")]]
+    assert verdicts==["HOLD","ROLLBACK","ROLLBACK","ROLLBACK"]
+    checks,decision = gates(model,probe,"sandbox-E",anchor)
+    assert len(checks)==13 and decision=="COMMIT"
+    event = dict(prior=prior,witness=witness,checks=checks,decision=decision)
+    assert e_hash(pre)==prior
+    state = dict(version=pre["version"]+1,events=pre["events"]+[event],
+                 program=probe,weights=model,contract=anchor)
+    restored = json.loads(json.dumps(state,allow_nan=False))
+    frozen = e_hash(restored)
+    assert e_hash(restored["weights"])==probe["weights"]
+    assert restored["version"]==len(restored["events"])==1
+    assert restored["events"][0]["prior"]==prior
+\end{lstlisting}
+\clearpage\pdfbookmark[1]{E7. Held-out evaluation}{apE6}\section*{E7. Held-out evaluation}
+\begin{lstlisting}
+    # First access to test inputs. All model parameters and decisions are fixed.
+    test = e_domain("test")
+    partitions = [set(x[:3] for x in rows) for rows in (train,val,test)]
+    assert all(not (a & b) for a,b in combinations(partitions,2))
+    bound = {}
+    for s,t,r,y in test:
+        bound.setdefault((s,t,abs(r)),Counter())[y]+=1
+    ceiling = sum(max(v.values()) for v in bound.values())
+    table = []
+    before = [[r[0],r[1]] for r in test]
+    for tag,m,key in (("coarse",base,"none"),("supplied",full,"delay"),
+                      ("adaptive",restored["weights"],restored["program"]["source"])):
+        metrics = e_scores(m,test,key)
+        reg = sum(a!=b for x,y in zip(before,metrics.pop("protected"))
+                  for a,b in zip(x,y))
+        assert reg==0
+        metrics.update(model=tag,parameters=params,steps=steps,changes=reg,
+                       protected_outputs=2*len(test),
+                       accuracy_pct=100*metrics["correct"]/len(test))
+        table.append(metrics)
+    assert table[0]["correct"]==ceiling < table[2]["correct"]
+    assert table[1]["correct"]==table[2]["correct"]==len(test)
+    assert e_hash(restored)==frozen
+    return dict(appendix="E",title="Continuous fiber detection and expansion",
+                status="PASS",table=table,contract=contract,cost="full batch",
+                test_sha256=e_hash(test),test_ceiling=ceiling,detector=obs,
+                gradients=grad_errors,training=[bt,ft,mt],controls=verdicts,
+                poma=restored,frozen=frozen,
+                stdout=["model      weights  steps  hits    accuracy     loss     changes"]+
+                       [f"{q['model']:9} {params:7} {steps:6} "
+                        f"{q['correct']:4}/{q['n']} {q['accuracy_pct']:6.2f}% "
+                        f"{q['loss']:10.8f}  {q['changes']}/{q['protected_outputs']}"
+                        for q in table])
+
+
+if __name__ == "__main__":
+    import json
+    print(json.dumps(test_e(), indent=2, allow_nan=False))
+\end{lstlisting}
+\clearpage\pdfbookmark[0]{F1. Exact arithmetic and unitary matrices}{apF0}\section*{F1. Exact arithmetic and unitary matrices}
+\begin{lstlisting}
+# F. Exact sparse density matrices. The implicit denominator is 2**k.
+from itertools import product
+
+F0 = (0,0,0,0)
+F1 = (1,0,0,0)
+FI = (0,0,1,0)
+FR = (0,1,0,0)
+
+
+def f_add(x,y):
+    a,b,c,d=x
+    e,f,g,h=y
+    return a+e,b+f,c+g,d+h
+
+
+def f_conj(x):
+    a,b,c,d=x
+    return a,b,-c,-d
+
+
+def f_scale(x,n):
+    a,b,c,d=x
+    return n*a,n*b,n*c,n*d
+
+
+def f_mul(x,y):
+    a,b,c,d=x
+    e,f,g,h=y
+    return (a*e+2*b*f-c*g-2*d*h,a*f+b*e-c*h-d*g,
+            a*g+2*b*h+c*e+2*d*f,a*h+b*g+c*f+d*e)
+
+
+def f_put(A,i,v):
+    w = f_add(A.get(i,F0),v)
+    if w==F0:
+        A.pop(i,None)
+    else:
+        A[i]=w
+
+
+def f_same(A,B):
+    x,k=A
+    y,l=B
+    return x.keys()==y.keys() and all(
+        f_scale(v,1<<l)==f_scale(y[i],1<<k) for i,v in x.items())
+
+
+# Gate matrices in row order. First wire in a gate word is most significant.
+F_GATES = {
+    "H":(((FR,FR),(FR,f_scale(FR,-1))),1),
+    "S":(((F1,F0),(F0,FI)),0),
+    "T":(((f_scale(F1,2),F0),(F0,(0,1,0,1))),1),
+    "CNOT":(((F1,F0,F0,F0),(F0,F1,F0,F0),
+             (F0,F0,F0,F1),(F0,F0,F1,F0)),0),
+    "X":(((F0,F1),(F1,F0)),0),
+    "Y":(((F0,f_conj(FI)),(FI,F0)),0),
+    "Z":(((F1,F0),(F0,f_scale(F1,-1))),0)}
+
+
+\end{lstlisting}
+\clearpage\pdfbookmark[1]{F2. Synthesis of the encoder}{apF1}\section*{F2. Synthesis of the encoder}
+\begin{lstlisting}
+def f_circuit(ket,word):
+    x,k=ket
+    for name,*wires in word:
+        U,h=F_GATES[name]
+        assert len(U)==1<<len(wires) and len(set(wires))==len(wires)
+        masks=[sum(((j>>b)&1)<<q for b,q in enumerate(reversed(wires)))
+               for j in range(len(U))]
+        y={}
+        for i,v in x.items():
+            col=masks.index(i & masks[-1])
+            for j,row in enumerate(U):
+                if row[col]!=F0:
+                    f_put(y,i^masks[col]^masks[j],f_mul(row[col],v))
+        x,k=y,k+h
+    return x,k
+
+
+def f_basis(i):
+    return {i:F1},0
+
+
+def f_inner(x,y):
+    t=F0
+    for i,a in x[0].items():
+        if i in y[0]:
+            t=f_add(t,f_mul(f_conj(a),y[0][i]))
+    return t,x[1]+y[1]
+
+
+def f_encoder():
+    # Logical column, three simplex rows, three independent unit columns.
+    cols=[127,85,102,120,1,2,8]
+    rows=[sum(((v>>j)&1)<<i for i,v in enumerate(cols)) for j in range(7)]
+    ops=[]
+    def add(i,j):
+        rows[j]^=rows[i]
+        ops.append(("CNOT",i,j))
+    for j in range(7):
+        i=next(i for i in range(j,7) if rows[i]>>j & 1)
+        if i!=j:
+            add(i,j)
+            add(j,i)
+            add(i,j)
+        for i in range(7):
+            if i!=j and rows[i]>>j & 1:
+                add(j,i)
+    assert rows==[1<<i for i in range(7)]
+    return [("H",i) for i in (1,2,3)]+ops[::-1]
+
+
+\end{lstlisting}
+\clearpage\pdfbookmark[1]{F3. Density matrices and Kraus noise}{apF2}\section*{F3. Density matrices and Kraus noise}
+\begin{lstlisting}
+def f_pauli(s):
+    a,b=s
+    if a==b and a:
+        return [("Y",a-1)]
+    return ([("X",a-1)] if a else [])+([("Z",b-1)] if b else [])
+
+
+def f_push(rho,cols):
+    # Sparse multiplication A rho A^dagger, including every coherence.
+    data,k=rho
+    h=cols[0][1]
+    assert all(col[1]==h for col in cols)
+    y={}
+    for (i,j),v in data.items():
+        for a,x in cols[i][0].items():
+            t=f_mul(x,v)
+            for b,z in cols[j][0].items():
+                f_put(y,(a,b),f_mul(t,f_conj(z)))
+    return y,k+2*h
+
+
+def f_ref(cols,stride):
+    return [({j+r*stride:v for j,v in x.items()},k)
+            for r in (0,1) for x,k in cols]
+
+
+def f_noise(rho,perms):
+    # Uniform Kraus mixture. Each permutation includes its Pauli phases.
+    n=len(perms)
+    h=n.bit_length()-1
+    assert n==1<<h
+    x,k=rho
+    out={}
+    for perm in perms:
+        for (i,j),v in x.items():
+            a,u=perm[i%128]
+            b,w=perm[j%128]
+            key=(a+(i & 128),b+(j & 128))
+            f_put(out,key,f_mul(f_mul(u,v),f_conj(w)))
+    return out,k+h
+
+
+\end{lstlisting}
+\clearpage\pdfbookmark[1]{F4. Syndrome instrument and residuals}{apF3}\section*{F4. Syndrome instrument and residuals}
+\begin{lstlisting}
+def f_recover(rho,spaces,admit):
+    # Each W_s^dagger is a syndrome instrument output; flags stay separate.
+    data,k=rho
+    good,bad={},{}
+    branches={}
+    for s,cols in spaces.items():
+        y={}
+        for i,(x,h) in enumerate(f_ref(cols,128)):
+            for j,(z,l) in enumerate(f_ref(cols,128)):
+                for a,u in x.items():
+                    for b,v in z.items():
+                        t=data.get((a,b))
+                        if t:
+                            q=f_mul(f_mul(f_conj(u),t),v)
+                            f_put(y,(i,j),q)
+                assert h==l==3
+        if y:
+            branches[s]=(y,k+6)
+            for key,v in y.items():
+                f_put(good if s in admit else bad,key,v)
+    return (good,k+6),(bad,k+6),branches
+
+
+def f_residual(A,B):
+    # Max entry magnitude, evaluating only after exact subtraction.
+    x,k=A
+    y,l=B
+    h=max(k,l)
+    peak=0.
+    for i in x.keys()|y.keys():
+        a,b,c,d=f_add(f_scale(x.get(i,F0),1<<(h-k)),
+                      f_scale(y.get(i,F0),-(1<<(h-l))))
+        peak=max(peak,abs(complex(a+b*2**.5,c+d*2**.5))/(1<<h))
+    return peak
+
+
+def f_trace(A):
+    s=F0
+    for (i,j),v in A[0].items():
+        if i==j:
+            s=f_add(s,v)
+    assert s==f_scale(F1,1<<A[1])
+
+
+def f_overlap(A,B):
+    s=F0
+    for (i,j),v in A[0].items():
+        s=f_add(s,f_mul(v,B[0].get((j,i),F0)))
+    assert s[1:]==(0,0,0)
+    return s[0]/(1<<(A[1]+B[1]))
+
+
+def f_tensor(x,y):
+    return ({i+128*j:f_mul(u,v) for i,u in x[0].items()
+             for j,v in y[0].items()},x[1]+y[1])
+
+
+\end{lstlisting}
+\clearpage\pdfbookmark[1]{F5. Stabilizers and logical circuits}{apF4}\section*{F5. Stabilizers and logical circuits}
+\begin{lstlisting}
+def test_f():
+    for name,(M,k) in F_GATES.items():
+        for i,j in product(range(len(M)),repeat=2):
+            v=F0
+            for row in M:
+                v=f_add(v,f_mul(f_conj(row[i]),row[j]))
+            assert v==f_scale(F1,(i==j)<<(2*k))
+    enc=f_encoder()
+    V=[f_circuit(f_basis(i),enc) for i in range(2)]
+    for b,(x,k) in enumerate(V):
+        expected={b*127 ^ i*85 ^ j*102 ^ l*120: f_scale(FR,2)
+                  for i,j,l in product(range(2),repeat=3)}
+        assert k==3 and x==expected
+        for mask in (85,102,120):
+            for op in ("X","Z"):
+                word=[(op,i) for i in range(7) if mask>>i & 1]
+                assert f_same(f_circuit(V[b],word),V[b])
+    syn=list(product(range(8),repeat=2))
+    admit=[(a,b) for a,b in syn if a==0 or b==0 or a==b]
+    admit += [(a,1+a%7) for a in range(1,8)]+[(a,a+2) for a in (1,2,3)]
+    assert len(set(admit))==len(admit)==32
+    spaces={s:[f_circuit(x,f_pauli(s)) for x in V] for s in syn}
+    basis=[x for pair in spaces.values() for x in pair]
+    for i,j in product(range(128),repeat=2):
+        v,h=f_inner(basis[i],basis[j])
+        assert v==f_scale(F1,(i==j)<<h)
+    # Check each physical permutation, hence sum_s E_s^dagger E_s = I.
+    perms={}
+    for s in syn:
+        p=[]
+        for i in range(128):
+            col,k=f_circuit(f_basis(i),f_pauli(s))
+            assert k==0 and len(col)==1
+            j,u=next(iter(col.items()))
+            assert f_mul(f_conj(u),u)==F1
+            p.append((j,u))
+        assert len({j for j,_ in p})==128
+        perms[s]=p
+    mix=[perms[s] for s in admit]
+    gates=[("H",0),("S",0),("T",0),("H",0)]
+    for word in [[g] for g in gates[:3]]+[gates]:
+        U=[f_circuit(f_basis(i),word) for i in range(2)]
+        lift=[f_circuit(x,enc[::-1]+word+enc) for x in V]
+        for col,x in zip(U,lift):
+            assert f_same(f_circuit(col,enc),x)
+    # Two encoded blocks, logical control on the first block.
+    cnot=[("CNOT",j,j+7) for j in range(7)]
+    for a,b in product((0,1),repeat=2):
+        x=f_circuit(f_tensor(V[a],V[b]),cnot)
+        assert f_same(x,f_tensor(V[a],V[a^b]))
+    plus=f_circuit(f_basis(0),[("H",0)])
+    bell=f_circuit(f_tensor(f_circuit(plus,enc),V[0]),cnot)
+    encoded=[f_tensor(V[i%2],V[i//2]) for i in range(4)]
+    B=({(i,j):F1 for i in (0,3) for j in (0,3)},1)
+    assert f_same(f_push(({(0,0):F1},0),[bell]),f_push(B,encoded))
+\end{lstlisting}
+\clearpage\pdfbookmark[1]{F6. Coherence and fault controls}{apF5}\section*{F6. Coherence and fault controls}
+\begin{lstlisting}
+    units={f"M{i}{j}":({(i,j):F1},0) for i,j in product(range(2),repeat=2)}
+    states={"zero":units["M00"],"one":units["M11"],
+            "plus":({(i,j):F1 for i,j in product(range(2),repeat=2)},1),
+            "plus_i":({(0,0):F1,(1,1):F1,(1,0):FI,(0,1):f_conj(FI)},1),
+            "mixed":({(0,0):F1,(1,1):F1},1),"Bell":B}
+    table=[]
+    for name,rho in {**units,**states}.items():
+        target=f_push(rho,f_ref(U,2))
+        physical=f_push(rho,f_ref(lift,128))
+        noisy=f_noise(physical,mix)
+        good,bad,branches=f_recover(noisy,spaces,admit)
+        assert not bad[0] and set(branches)==set(admit)
+        assert all(f_same(y,(target[0],target[1]+5)) for y in branches.values())
+        assert f_same(good,target)
+        residual=f_residual(good,target)
+        assert residual<=1e-14
+        fidelity=None
+        if name in states:
+            for obj in (target,physical,noisy,good):
+                f_trace(obj)
+            fidelity=f_overlap(target,good)
+            if name=="mixed":
+                assert f_same(target,rho) and f_same(good,rho)
+                fidelity=(2*fidelity)  # Both I/2: F=Tr(AB)+2 sqrt(det A det B).
+            assert fidelity==1.0
+        table.append(dict(input=name,branches=len(branches),residual=residual,
+                          fidelity=fidelity,nonzeros=len(noisy[0])))
+    # Bell test: each single error, then an undetectable logical X.
+    flags=accepted=0
+    for s in syn:
+        good,bad,branches=f_recover(f_noise(physical,[perms[s]]),spaces,admit)
+        assert set(branches)=={s}
+        if s in admit:
+            assert not bad[0] and f_same(good,target)
+            accepted+=1
+        else:
+            assert not good[0] and f_same(bad,target)
+            f_trace(bad)
+            flags+=1
+    assert flags==accepted==32
+    logical=[(i^127,F1) for i in range(128)]
+    err,flag,branches=f_recover(f_noise(physical,[logical]),spaces,admit)
+    assert not flag[0] and set(branches)=={(0,0)}
+    assert not f_same(err,target) and f_overlap(err,target)==0
+    return dict(appendix="F",title="Exact stabilizer circuits and recovery",
+                status="PASS",ring="Z[sqrt(2),i,1/2]",encoder=enc,logical=gates,
+                syndromes=64,gram_entries=128**2,kraus_syndromes=admit,
+                accepted=accepted,flagged=flags,logical_X_fidelity=f_overlap(err,target),
+                cnot_columns=4,encoded_Bell=True,table=table,
+                stdout=["input       branches    fidelity   residual"]+
+                [f"{r['input']:10}  {r['branches']:6}      "
+                 f"{str(r['fidelity']):>6}      {r['residual']}" for r in table]+
+                [f"Bell: {accepted} corrected, {flags} flagged; logical X overlap 0"])
+
+
+if __name__ == "__main__":
+    import json
+    print(json.dumps(test_f(), indent=2, allow_nan=False))
+\end{lstlisting}
 \end{document}

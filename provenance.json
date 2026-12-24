@@ -1,0 +1,25 @@
+{
+  "version": "2.0.0",
+  "date": "2026-12-24",
+  "relation": "isNewVersionOf",
+  "parent": {
+    "version": "1.0.0",
+    "file": "SupraTransformer_Quantum_Artificial_Superintelligence_2026_Bilingual.zip",
+    "sha256": "632900281960d7ca1f78afb64edae17d38ed465cf75a7fc8b211049aeede47b2",
+    "bytes": 1464118,
+    "entries": {
+      ".zenodo.json": "8962d51e5837f5468e6f74d288e71031c4b50591c90753eadf6cf3d9a1b52f70",
+      "CITATION.cff": "51d9daae9d375e9d18e535660f683b6a3ab03e280760e74afd094e92fc37dc9d",
+      "README.md": "5f71715206e64b42f1bacc08593484f12e552a8c33f6a5f44500a36f4cbd2aca",
+      "SHA256SUMS.txt": "e5b9d4c3205fe87f05c50eb535decbb9d9d0831150359cc5e8a7dfaaa4cb4eec",
+      "SupraTransformer_and_Quantum_Artificial_Superintelligence_2026_EN.pdf": "4d097b501b9a3dc9008751ccf7a777c4a3935604ffecbe84bd7d4a486dc5758f",
+      "SupraTransformer_and_Quantum_Artificial_Superintelligence_2026_EN.tex": "4519280e1d742de05361d89a1dc08163965adb2487e54936dc2bd93e4b2f3cc8",
+      "SupraTransformer_y_Superinteligencia_Artificial_Cuantica_2026_ES.pdf": "16b3fb59be286dcc4489326c43de7e4cae41ed99321402d4943c0e4702ef50e6",
+      "SupraTransformer_y_Superinteligencia_Artificial_Cuantica_2026_ES.tex": "bb8f6b6a33ad84e53a866ca7c1c9ca73a8fdd6644c37f8377268afafba5d2f15",
+      "verification.json": "8436deb3e50995b0c838f313549299481642fa3f8ce513c08e5bad70e7b899d9",
+      "verify_supratransformer_quantum_superintelligence.py": "951a7c6357c8be085e533d3dc5e34d054f8b610dbbc1ebdb972db5ad0eef33bd"
+    }
+  },
+  "verifier_sha256": "f7d8590044be2d3c0beab8a90de532fb2f39bb4a30bc426aaec9cbdf329ace00",
+  "results_sha256": "8c21716a3f3845d7e06979654cd09511c951d0dfd7526a13268ce2b2efb83db1"
+}
