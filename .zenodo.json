@@ -1,0 +1,43 @@
+{
+  "title": "SupraTransformer and Quantum Artificial Superintelligence: Certified Representation Expansion, Non-Compensatory Verification, and Coherent Recovery Under a Common Witness",
+  "creators": [
+    {
+      "name": "Cortés-Monroy Vicencio, Cristóbal Adolfo",
+      "orcid": "0009-0008-8003-1398",
+      "affiliation": "XIMIOX LAB"
+    }
+  ],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p><strong>SupraTransformer and Quantum Artificial Superintelligence: Certified Representation Expansion, Non-Compensatory Verification, and Coherent Recovery Under a Common Witness</strong></p><p>SupraTransformer identifies pairs that a fixed observation merges despite different task values. A conservative compiler preserves prior programs, and thirteen mandatory checks govern adoption. The quantum construction uses a common witness for a refined reading, reversible control and coherent recovery in a specified error space. On noncommuting composition and fourth-order parity, a single optimized attention head reaches the respective observation ceilings of 75% and 50%. With the selected probe, the same attention architecture and the compiled program both reach 100% on the full finite domains. The transaction preserves 48 of 48 protected outputs.</p><p><strong>SupraTransformer y Superinteligencia Artificial Cuántica: Expansión representacional certificada, verificación no compensatoria y recuperación coherente bajo un testigo común</strong></p><p>SupraTransformer localiza pares que una observación fija confunde pese a tener objetivos distintos. Un compilador conservador preserva los programas previos y trece condiciones obligatorias rigen la adopción. La construcción cuántica vincula la lectura refinada, el control reversible y la recuperación coherente mediante un testigo común en un espacio de errores especificado. Una cabeza de atención optimizada alcanza los techos observacionales del 75 % en composición no conmutativa y del 50 % en paridad de cuarto orden. Con la sonda elegida, la misma arquitectura de atención y el programa compilado alcanzan el 100 % en los dominios finitos completos. La transacción conserva las 48 salidas protegidas.</p>",
+  "access_right": "open",
+  "license": "CC-BY-4.0",
+  "language": "eng",
+  "publication_date": "2026-12-24",
+  "keywords": [
+    "SupraTransformer",
+    "quantum artificial superintelligence",
+    "certified representation expansion",
+    "observational sufficiency",
+    "non-compensatory verification",
+    "coherent recovery",
+    "reversible computation",
+    "scaled dot-product attention",
+    "Superinteligencia Artificial Cuántica",
+    "observational obstruction",
+    "finite synthesis"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.15342591",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "10.5281/zenodo.15557004",
+      "scheme": "doi",
+      "relation": "references"
+    }
+  ],
+  "notes": "English and Spanish full texts, self-contained LaTeX sources, Python 3.12 reference verifier, machine-readable results and SHA-256 checksums. Ediciones completas en inglés y español."
+}

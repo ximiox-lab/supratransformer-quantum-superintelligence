@@ -1,0 +1,1627 @@
+% Standalone preprint. Run pdfLaTeX twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,amsthm,microtype}
+\usepackage{booktabs,tabularx,array,ragged2e,upquote,listings,tikz}
+\usepackage[left=23mm,right=23mm,top=22mm,bottom=22mm,footskip=28pt]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\hypersetup{pdfauthor={Cristóbal Adolfo Cortés-Monroy Vicencio},pdftitle={SupraTransformer y Superinteligencia Artificial Cuántica: Expansión representacional certificada, verificación no compensatoria y recuperación coherente bajo un testigo común},pdfsubject={Expansión representacional certificada, verificación no compensatoria y recuperación coherente bajo un testigo común},pdflang={es},pdfdisplaydoctitle=true,bookmarksopen=true}
+\hyphenpenalty=10000\raggedbottom
+\pagestyle{plain}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{4.2pt}
+\renewcommand{\arraystretch}{1.21}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\head}[1]{\textbf{#1}}
+\newcommand{\key}[1]{\textbf{#1}}
+\newcommand{\start}[3]{\clearpage\pdfbookmark[0]{#1. #3}{section#1}\section*{#1\quad #3}}
+\newcommand{\nextp}[2]{\clearpage\pdfbookmark[1]{#2}{#1}\section*{#2}}
+\newcommand{\sub}[1]{\par\addvspace{7pt}\noindent{\large\bfseries #1\par}\nopagebreak}
+\newcommand{\figcap}[2]{\par\begingroup\small\noindent\textbf{Figura #1.}\enspace #2\par\endgroup}
+\newcommand{\tablecap}[2]{\par\begingroup\small\noindent\textbf{Tabla #1.}\enspace #2\par\endgroup\smallskip}
+\newcommand{\note}[1]{\par\noindent #1\par}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\proofname}{Demostración}
+\newtheoremstyle{named}{5pt}{4pt}{\normalfont}{}{\bfseries}{.}{.55em}{\thmnote{#3}}
+\theoremstyle{named}
+\newtheorem*{theorem}{Teorema}
+\newtheorem*{proposition}{Proposición}
+\theoremstyle{definition}
+\newtheorem{definition}{Definición}
+\newcommand{\op}[1]{\operatorname{#1}}\newcommand{\gate}[1]{\mathsf{#1}}
+\newcommand{\sem}[1]{[\![#1]\!]}
+\newcommand{\Tr}{\operatorname{tr}}\newcommand{\Enc}{\operatorname{Enc}}
+\newcommand{\Ad}{\operatorname{Ad}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\R}{\mathbb R}\newcommand{\F}{\mathcal F}\newcommand{\W}{\mathcal W}
+\newcommand{\N}{\mathcal N}\newcommand{\Rec}{\mathcal R}\newcommand{\HH}{\mathcal H}
+\newcommand{\cert}{\mathcal R_{\rm cert}}\newcommand{\pass}{\mathrm{PASS}}
+\newcommand{\ket}[1]{\lvert #1\rangle}\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\CR}{\mathsf{COMMIT}}\newcommand{\RB}{\mathsf{ROLLBACK}}\newcommand{\HD}{\mathsf{HOLD}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\tikzset{flow/.style={-{Stealth[length=2mm]},draw=black,line width=.55pt},unit/.style={draw=black,align=center,inner sep=5pt,font=\small},tinylabel/.style={font=\footnotesize,align=center}}
+\lstset{language=Python,basicstyle=\ttfamily\fontsize{9.1}{10.3}\selectfont,columns=fullflexible,keepspaces=true,showstringspaces=false,upquote=true,breaklines=false,keywordstyle=\bfseries,commentstyle=\itshape,stringstyle={},aboveskip=7pt,belowskip=5pt}
+\title{\LARGE\bfseries SupraTransformer y\\Superinteligencia Artificial Cuántica\\[6pt]\large\mdseries Expansión representacional certificada, verificación no compensatoria\\y recuperación coherente bajo un testigo común}
+\author{Cristóbal Adolfo Cortés-Monroy Vicencio\\[3pt]\small Director científico, XIMIOX LAB, Málaga, España\\\small ORCID \href{https://orcid.org/0009-0008-8003-1398}{0009-0008-8003-1398}}
+\date{\small 24 de diciembre de 2026}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\pdfbookmark[0]{Resumen}{abstract}
+\makeatletter
+\begingroup
+\centering
+{\@title\par}\vspace{8pt}
+{\large\@author\par}{\@date\par}
+\endgroup
+\makeatother
+\begin{abstract}
+
+El Transformer de Vaswani et al.\ (2017) adapta los pesos de atención a la entrada dentro de una interfaz de representación fija. Si dos estados con objetivos distintos producen la misma lectura, todo decodificador de esa lectura falla en al menos uno de ellos. El ajuste posterior de pesos conserva esta obstrucción. El conjunto $H_\Psi(T)=E_T\setminus E_\Psi$ identifica los pares que la observación $T$ confunde y la tarea $\Psi$ distingue. Presentamos \textbf{SupraTransformer}, una arquitectura de 2026 que utiliza esos pares para seleccionar observaciones. Cuando la información ya basta, puede ampliar el lenguaje que opera sobre ella. Trece condiciones obligatorias rigen la adopción y protegen las capacidades certificadas bajo un contrato fijo. Un constructor booleano amplía la clase de tres entradas desde 20 funciones monótonas hasta las 256 tablas de verdad. Solo uno de los 1.594.323 vectores de decisión permite la promoción.
+
+En la \textbf{superinteligencia artificial cuántica}, un testigo común vincula la observación refinada con una operación lógica reversible y su recuperación. Con un observable de libre elección construimos un generador hermítico para toda respuesta hermítica de traza nula en dimensión finita. Una condición escalar sobre los síndromes permite la recuperación coherente exacta en canales cuyos operadores de Kraus pertenecen al espacio de errores especificado, incluidos errores correlacionados. Una construcción de dos bits exhibe el testigo completo.
+
+En dos tareas finitas exhaustivas, la atención optimizada alcanza el $75\%$ y el $50\%$ con lecturas incompletas. Con la sonda elegida, tanto la atención como el programa compilado alcanzan el $100\%$. Se preservan las 48 salidas protegidas.
+\end{abstract}
+\sub{El ejemplo mínimo}
+El sensor cuenta los unos de un par de bits. La tarea exige recuperar el primero. Dos entradas bastan para exhibir la obstrucción.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\t in {0/Entrada,3.8/Lectura inicial,8.35/Lectura refinada,12.25/Salida}{\node[tinylabel] at (\x,1.05) {\t};}
+\node[unit,minimum width=14mm] (a) at (0,.42) {$01$};
+\node[unit,minimum width=14mm] (b) at (0,-.52) {$10$};
+\node[unit,draw=black,fill=white,minimum width=20mm] (c) at (3.8,-.05) {$T=1$};
+\draw[flow,draw=black] (a.east)--(c.west);\draw[flow,draw=black] (b.east)--(c.west);
+\node[tinylabel,text=black] at (3.8,-.85){Una fibra};
+\draw[black,thin] (6.1,-1.03)--(6.1,1.23);
+\foreach \i/\y in {0/.42,1/-.52}{\node[unit] (d\i) at (8.35,\y){ $T^+=(1,\i)$ };
+\node[unit,fill=white,text=black,minimum width=14mm] (e\i) at (12.25,\y){$\i$};
+\draw[flow] (d\i.east)--(e\i.west);}
+\node[tinylabel] at (8.35,-1.11){Suma y primer bit};
+\end{tikzpicture}
+\end{center}
+\figcap{1}{Los paneles representan distintos accesos. Una sonda independiente de la entrada aporta el bit adicional. La primera proyección de la lectura refinada recupera el sensor original.}
+
+\clearpage\linespread{1.085}\selectfont
+\nextp{comparison}{La interfaz de representación en 2017 y 2026}
+Vaswani et al.\ [1] introdujeron la atención para combinar información entre posiciones. Comparamos ese cálculo con un sistema que revisa la representación y las condiciones para adoptarla. Un Transformer entrenado puede proponer cambios dentro de este sistema. La columna izquierda describe el modelo original y la derecha caracteriza la transición verificada.
+\tablecap{1}{Siete ejes de comparación. Las garantías de la transición cuántica se formulan bajo el contrato especificado.}
+\begingroup\small\renewcommand{\arraystretch}{1.3}
+\par\noindent\begin{tabularx}{\linewidth}{@{}L{29mm}YY@{}}
+\toprule
+\head{Eje}&\head{Transformer (2017)}&\head{SupraTransformer y\newline Superinteligencia Artificial Cuántica}\newline \textit{XIMIOX LAB, 2026}\\\midrule
+\key{Espacio de representación}&El modelo fija la interfaz, el ancho de las capas y los operadores. Los pesos aprendidos y las activaciones varían.&La extensión tipada puede cambiar observaciones, constructores y verificadores. Una inclusión semántica conserva los programas previos.\\[4pt]
+\key{Ambigüedad observacional}&Entradas completas idénticas inducen las mismas leyes de salida en un bloque posterior bajo las mismas condiciones.&Un par que exige respuestas incompatibles activa la búsqueda de una sonda separadora o la revisión del lenguaje.\\[4pt]
+\key{Memoria y procedencia}&Los estados contextuales trasladan información entre capas. Registrar la historia de una afirmación requiere memoria adicional.&El conocimiento revisable se asocia a un registro acumulativo del estado previo, la propuesta, la evidencia y la decisión.\\[4pt]
+\key{Regla de actualización}&El entrenamiento optimiza los parámetros. Una pasada hacia delante evalúa el modelo resultante.&La regla ternaria y las raíces de confianza independientes determinan si se adopta, aplaza o revierte la propuesta aislada.\\[4pt]
+\key{No regresión}&El entrenamiento y la evaluación determinan cómo afecta un ajuste de pesos al rendimiento previo.&Cada transición aceptada revalida las capacidades protegidas. La inducción extiende la garantía a toda secuencia finita.\\[4pt]
+\key{Ruido cuántico}&El modelo especifica operaciones tensoriales clásicas. Codificación y recuperación cuánticas requieren un modelo físico.&Un código, una elevación del control y un mapa de recuperación realizan la operación lógica en el espacio de errores declarado.\\[4pt]
+\key{Verificabilidad}&Las operaciones tensoriales definen el cálculo directo. La garantía de cada tarea requiere un criterio propio.&La prueba, la semántica del programa y los dictámenes de las puertas se verifican sobre la misma propuesta y el mismo estado previo.\\
+\bottomrule
+\end{tabularx}\endgroup
+\sub{Tres mecanismos de ampliación}
+Un sensor adicional distingue estados. Un nuevo constructor expresa una función de lecturas existentes. Un verificador ampliado reconoce certificados válidos. Cada operación modifica un conjunto distinto. El teorema de obstrucción identifica la información perdida. El experimento booleano aísla la expresividad. El teorema transaccional gobierna la adopción y la construcción cuántica especifica el ruido bajo el cual se conserva la operación lógica.
+
+
+\start{1}{}{Qué permite recuperar una representación fija}
+\sub{1.1\quad La atención se adapta dentro de su interfaz}
+Sean las entradas columna $x_t\in\R^d$, las proyecciones de consulta, clave y valor $W_Q,W_K,W_V$, la proyección de salida $W_O$, la dimensión de clave $d_k$ y la máscara $m$. Una cabeza de atención por producto escalar escalado [1] aporta
+\begin{equation}
+ s_{ts}=\frac{x_t^\top W_Q^\top W_K x_s}{\sqrt{d_k}}+m_{ts},\qquad
+ \alpha_{ts}=\frac{e^{s_{ts}}}{\sum_r e^{s_{tr}}},\qquad
+ o_t=\sum_s \alpha_{ts}W_OW_Vx_s .
+\end{equation}
+Cada fila de pesos define una distribución de probabilidad sobre las claves disponibles si queda al menos una clave visible. Los pesos dependen de la entrada. Dados los puntajes y valores, la suma es determinista. Consulta y clave controlan la selección. Valor y salida transportan la información seleccionada.
+
+Fijemos una interfaz $T$ que incluya toda la información recibida por el modelo posterior, incluidas posición, conexiones residuales y contexto auxiliar. Si $T(x)=T(y)$, cualquier ajuste de pesos posterior a $T$ preserva la igualdad. Reentrenar el codificador anterior, recuperar una señal omitida o consultar una herramienta puede cambiar la propia interfaz. Esta distinción localiza la obstrucción.
+
+Considérese un modelo que entrega a todas sus cabezas el histograma de dos bits. Las palabras $01$ y $10$ inducen las mismas consultas, claves y valores. Cada suma residual y aplicación puntual posterior mantiene la igualdad. Un modelo que entrega los bits ordenados con sus posiciones usa otra $T$. La obstrucción se evalúa de nuevo en esa interfaz.
+
+\sub{1.2\quad Obstrucción observacional (SCF-01)}
+\begin{definition}Sean $X$ el conjunto de entradas, $T:X\to Z$ una observación y $\Psi:X\to Y$ una tarea. Para $z\in T(X)$, la fibra $F_T(z)=T^{-1}(\{z\})$ contiene todas las entradas compatibles con $z$. Escribimos
+\begin{equation}
+ E_f=\{(x,y):f(x)=f(y)\},\qquad H_\Psi(T)=E_T\setminus E_\Psi .
+\end{equation}
+Así, $E_T$ identifica entradas de igual observación y $E_\Psi$ identifica entradas con el mismo objetivo. El conjunto $H_\Psi(T)$ recoge las colisiones relevantes para la tarea.\end{definition}
+\begin{theorem}[Teorema 1 (factorización y reparación de mínima información)]
+Existe un decodificador $d:T(X)\to Y$ que cumple $\Psi=d\circ T$ si y solo si $H_\Psi(T)=\varnothing$. El refinamiento suficiente menos fino de $E_T$ es $E_T\cap E_\Psi$.\end{theorem}
+\begin{proof} La factorización fuerza la igualdad de los objetivos en cada fibra. Recíprocamente, con obstrucción vacía la tarea toma un único valor en cada fibra no vacía. Asignemos ese valor a $d(z)$. Todo refinamiento suficiente ha de estar contenido en ambas relaciones de equivalencia. Su intersección es una equivalencia suficiente que contiene cada uno de esos refinamientos.\end{proof}
+En particular, $H_\Psi(T)\ne\varnothing$ impide la decodificación determinista exacta con cualesquiera parámetros. Un decodificador aleatorio con idéntica ley condicional para las dos entradas tampoco puede acertar en ambas con probabilidad uno. El teorema caracteriza la existencia conjuntista. La realización incorpora continuidad, coste y disponibilidad de la sonda separadora.
+
+\nextp{stability}{Fibras, paridad y estabilidad frente al ruido}
+\sub{1.3\quad Tres formas de perder una distinción}
+Para $x=(a,b)\in\{0,1\}^2$, el histograma queda determinado por $T(x)=a+b$. Las entradas $01$ y $10$ coinciden en $T$ y difieren en $\Psi(x)=a$. La paridad $a\oplus b$ sí es función de $T$, pues es su residuo módulo dos. Si el sensor solo observa $a$, colisionan $00$ y $01$ y la paridad deja de ser recuperable. La tarea determina qué colisión importa. Recuperar un bit perdido requiere una fuente que distinga el par.
+
+El refinamiento $T^+(x)=(T(x),x_1)$ conserva por proyección la observación anterior. En general, si $u_1=\operatorname{ev}_{u_0}(w)$ es el estado alcanzado por una reparación $w$, certificar una observación exacta exige $H_\Psi(T_{u_1})=\varnothing$. El teorema 1 da la partición óptima. Realizarla exige una sonda separadora expresable en la gramática disponible.
+
+\begin{theorem}[Forma lineal de SCF-01]
+Para aplicaciones lineales $M,C$ de dimensión finita sobre una entrada común, el objetivo $Cx$ factoriza por $Mx$ exactamente cuando $\ker M\subseteq\ker C$. El mínimo de mediciones lineales escalares libres para reparar $M$ es $\dim C(\ker M)$.\end{theorem}
+\begin{proof} Apliquemos el teorema 1 a $x-y$. Si $k$ filas nuevas separan todas las clases requeridas sobre $\ker M$, entonces $C|_{\ker M}$ factoriza por una aplicación de rango a lo sumo $k$. Recíprocamente, tomemos las coordenadas de $C|_{\ker M}$ en una base de su imagen y extendamos esos funcionales al espacio de entrada. La igualdad de las mediciones previas y nuevas fuerza la igualdad bajo $C$.\end{proof}
+
+\sub{1.4\quad Inestabilidad de la identificación exacta}
+Si las bolas cerradas de ruido en torno a $T(x)$ y $T(y)$ comparten un punto $z$ y el espacio objetivo tiene métrica $d_Y$, la desigualdad triangular da
+\begin{equation}
+ \max_{v\in\{x,y\}}d_Y(\Psi(v),d(z))\ \geq\ \tfrac12 d_Y(\Psi(x),\Psi(y)).
+\end{equation}
+Consideremos $T(t)=(\cos t,\sin t,\cos(\sqrt2 t),\sin(\sqrt2 t))$ sobre $\R$. La igualdad de imágenes implica que la diferencia vale a la vez $2\pi q$ y $2\pi p/\sqrt2$ para enteros $p,q$. Por irracionalidad, la diferencia se anula. Además, $\|T'(t)\|=\sqrt3$. En el jet finito $J_R=(T,T',\ldots,T^{(R)})$ se cancela la primera frecuencia al desplazar $2\pi q$. Los cuadrados de las derivadas de la segunda forman una suma geométrica, de modo que
+\begin{equation}
+ \|J_R(t+2\pi q)-J_R(t)\|=2|\sin(\pi q\sqrt2)|\sqrt{2^{R+1}-1}.
+\end{equation}
+La aproximación racional da valores de $q$ arbitrariamente grandes con $q\sqrt2$ tan próximo a un entero como se desee. Para cualquier radio euclídeo positivo de ruido, el punto medio produce por tanto un error de peor caso no acotado para $\Psi(t)=t$. Con $R=0$ y $q=70$, basta un radio $0.015867$ para un error de al menos $70\pi$.
+
+\start{2}{}{De la obstrucción a la propuesta}
+\begin{definition}El estado de \textbf{SupraTransformer} es $S_t=(A_t,L_t,V_t,K_t,W_t)$. Sus componentes son la arquitectura activa, el lenguaje de representación, los verificadores, los compromisos y supuestos de confianza preservados y las transformaciones disponibles. La arquitectura de extensión ST-$\Omega$ admite revisar la propia interfaz de representación. La transacción final decide el reemplazo del estado activo.\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[x=3.98cm,y=1cm]
+\foreach \x/\tag/\name/\descr in {0/a/SupraIR/Término tipado,1/b/Obstrucción/Par en conflicto,2/c/CRI-$\Omega$/Reparación,3/d/Compilador/$L\hookrightarrow L^+$}{
+\node[unit,minimum width=34mm,minimum height=13mm] (\tag) at (\x,0) {\bfseries \name\\\footnotesize \descr};}
+\foreach \x/\tag/\name/\descr in {3/e/Ensayo/Copia aislada,2/f/Grafo de confianza/Prueba anclada,1/g/Trece puertas/Dictamen común,0/h/Transacción/Aplicar o conservar}{
+\node[unit,minimum width=34mm,minimum height=13mm] (\tag) at (\x,-1.85) {\bfseries \name\\\footnotesize \descr};}
+\foreach \u/\v in {a/b,b/c,c/d,d/e,e/f,f/g,g/h}{\draw[flow](\u)--(\v);}
+\end{tikzpicture}
+\end{center}
+\figcap{2}{La propuesta avanza hacia la derecha y regresa por la fila inferior con la evidencia. Una propuesta fallida o pendiente deja intacta la representación activa.}
+
+\sub{2.1\quad Representación intermedia tipada}
+La representación intermedia \textbf{SupraIR} transforma una tarea, una expresión propuesta y su evidencia en un grafo dirigido acíclico tipado. Para una signatura $\Sigma$, un entorno de tipos $\Delta$, una expresión $e$ y un identificador de procedencia $p$, su interfaz es
+\begin{equation}
+ I_\Delta(e,p)=\begin{cases}
+ (\operatorname{DAG}(e),\tau,p)&\Delta\vdash e:\tau,\\
+ \bot_{\rm type}&\text{si falla el juicio de tipos}.
+ \end{cases}
+\end{equation}
+Cada vértice especifica operador, tipo, puertos ordenados de los hijos y procedencia. Se comparten subexpresiones puras en el mismo contexto. Al desplegar los vértices por dependencia se recupera el término salvo la compartición. Las ramas con efectos conservan identidades distintas.
+
+\sub{2.2\quad Motor de obstrucciones}
+Para una observación tipada, una tarea y un dominio finito $D$, el diagnóstico devuelve
+\begin{equation}
+ B(T,\Psi,D)=\{(x,y)\in D^2:T(x)=T(y),\ \Psi(x)\ne\Psi(y)\}.
+\end{equation}
+Una tabla indexada por $T(x)$ guarda un representante y su valor objetivo. Ante una discrepancia, el motor emite el representante y la entrada actual. Con evaluación y dispersión de coste constante se detecta el primer conflicto en tiempo lineal esperado. Enumerar todos los pares puede exigir tiempo cuadrático. La cobertura es total si $D$ agota el dominio. Otras salidas registran restricciones conjuntas y evidencia por aportar.
+
+\nextp{invention}{Invención y compilación de una representación}
+\sub{2.3\quad Invención representacional certificada}
+El mecanismo \textbf{CRI-$\Omega$} busca en una familia admisible $\mathcal A$ una observación $r:X\to Z'$. Sea $T_r=(T,r)$. La evidencia $E_t=(U_t^{\rm rep},I_t,C_t^{\rm sem},P_t^{\rm prov})$ de cada propuesta reúne utilidad, identidad, certificado semántico y procedencia. La invención exige simultáneamente
+\begin{equation}
+ \op{Invented}(r)\ \Longleftrightarrow\
+ N_{\rm rep}(r)=\pass\ \land\ U_{\rm rep}(r)>0\ \land\ C_{\rm rep}(r)=\pass .
+\end{equation}
+Una realización finita prueba la novedad por exclusión del cierre previo, calcula $U_{\rm rep}=|B(T)|-|B(T_r)|$ con $\Psi,D$ fijos y verifica proyección y suficiencia en $D$ para $C_{\rm rep}$. Devuelve las propuestas que satisfacen la conjunción. En uso predictivo se reserva la muestra de evaluación antes de buscar.
+
+Si toda candidata es función de $T$, cada par de $B(T)$ permanece en $B(T_r)$. Una observación útil requiere otra vía de acceso a esa distinción. La expansión del lenguaje resuelve un problema diferente cuando $T$ ya basta y la gramática del decodificador carece de la función requerida.
+
+\sub{2.4\quad Compilador de expansión del lenguaje}
+El compilador recibe una gramática tipada $L$, un símbolo nuevo de aridad $k$, denotado por $g$, su interpretación $f_g$ y un verificador previo. Devuelve una extensión y una inclusión explícita $i:L\hookrightarrow L^+$,
+\begin{equation}
+ \begin{aligned}
+ L^+&=L\cup\{g:\tau_1\times\cdots\times\tau_k\to\tau\},\\
+ \sem{g(t_1,\ldots,t_k)}_+&=f_g\big(\sem{t_1}_+,\ldots,\sem{t_k}_+\big).
+ \end{aligned}
+\end{equation}
+\begin{proposition}[Proposición 2 (extensión conservadora)]
+Supóngase que $i$ conserva interpretación y tipo de cada símbolo anterior sin sobrecargarlos. Para todo término puro previo $t$ se cumple $\sem{i(t)}_+=\sem t$.\end{proposition}
+\begin{proof} La igualdad vale para constantes y variables. Para un término compuesto anterior, la hipótesis inductiva preserva los argumentos. El mismo operador sobre los mismos argumentos produce el valor anterior. Así concluye la inducción estructural. Para efectos, el contrato exige además preservar la traza observable.\end{proof}
+La semántica del programa es una parte de la no regresión. El certificado también puede depender de un verificador, una convención de entrada y un presupuesto. La revalidación vincula los tres a la propuesta.
+
+\sub{2.5\quad Evaluación aislada}
+Con presupuesto $b$, el entorno aislado \textbf{Sandbox} evalúa $w$ sobre una copia y devuelve el estado original, una propuesta y un registro de ejecución $\ell$,
+\begin{equation}
+ \op{Sandbox}_b(S,w)=(S,\widehat S,\ell),\qquad
+ \widehat S=\op{eval}_b(w,\op{copy}(S))\in\mathcal S\cup\{\bot\}.
+\end{equation}
+El agotamiento del presupuesto devuelve $\bot$ con el estado previo intacto y el registro de la ejecución incompleta. Ese registro asocia la evaluación a la versión de entrada.
+
+\nextp{trust}{Confianza, admisibilidad y espacio de búsqueda}
+\sub{2.6\quad Grafo acíclico de confianza del verificador}
+Una arista $v\to u$ indica que el dictamen de $v$ depende de la premisa $u$. Sean $A$ las raíces externas fijadas por el estado previo, $L(v)$ la prueba de validez local y $\op{dep}(v)$ las premisas necesarias. El verificador calcula el menor cierre anclado
+\begin{equation}
+ P_0=A,\qquad P_{j+1}=P_j\cup\{v:L(v)=1,\ \varnothing\ne\op{dep}(v)\subseteq P_j\}.
+\end{equation}
+Cada paso estricto añade al menos un vértice, por lo que $n$ vértices admiten a lo sumo $n$ pasos estrictos. Registrar la ronda de admisión da una justificación acíclica. Toda dependencia admitida tiene rango menor. Un ciclo que requiere su propia conclusión y una hoja sin autoridad externa quedan fuera de $P_\infty$. Se presupone la corrección de cada prueba local.
+
+\sub{2.7\quad Cambios que admite la búsqueda}
+La familia \textbf{TOOMSAPP} describe transformaciones en varios niveles. Bajo acceso clásico, las trayectorias $w$ de una gramática $W$ tienen coste $c(w)$ y observación final $T_w$. El conjunto factible es
+\begin{equation}
+ \F_{\rm cl}=\{w\in W:c(w)\le B,\ E_{T_w}\subseteq E_\Psi,\ \op{Admissible}(w)\}.
+\end{equation}
+Cuando el contrato $\Theta$ permite modificar la arquitectura, TOOMSAPP-$\Omega$ opera sobre
+\begin{equation}
+ \begin{aligned}
+ G&=(M,\mathrm{Mem},\mathrm{Tools},\mathrm{Sensors},\mathrm{Actions},\mathrm{Verifiers},\mathrm{Policies},\mathrm{Provenance}),\\
+ D_\Omega&=(D_{\rm obs},D_{\rm depth},D_{\rm comp},D_{\rm reach},D_{\rm NR},D_{\rm gate}).
+ \end{aligned}
+\end{equation}
+Aquí $M$ representa el modelo. Los defectos corresponden a observación, profundidad, compatibilidad, alcanzabilidad, no regresión y puertas. Escribimos $a\prec b$ para una mejora débil en todas las coordenadas y estricta en alguna, minimizando costes. El conjunto de Pareto es
+\begin{equation}
+ \Omega_\Theta(G)=\{z\in\F_\Theta(G):\nexists y\in\F_\Theta(G),\ \mathbf C_\Theta(y)\prec\mathbf C_\Theta(z)\}.
+\end{equation}
+Para un coste escalar se elige $\argmin\{c(w):w\in W,\ \Gamma(w)=1\}$. Un coste semicontinuo inferior alcanza su mínimo en un factible compacto no vacío. La búsqueda finita recorre las propuestas por coste. Un conjunto vacío demuestra inviabilidad en esa gramática y presupuesto.
+
+\textbf{TOOMSAPP-Q} sustituye las lecturas por instrumentos y canales. El estado ampliado es
+\[
+G_Q=(G,V_n,\Rec_n,\mathcal G_n,\mathcal V_n,\mathcal E_n)
+\]
+con codificador, recuperación, controles, verificadores y errores. La sección 6 caracteriza el canal lógico requerido. \textbf{TOOMSAPP-SupraTransformer} busca $S'$ con $\cert(S)\subsetneq\cert(S')$ para lograr progreso estricto. La capa reflexiva verifica el cambio.
+
+
+\start{3}{}{Realizabilidad reflexiva y certificación}
+El cálculo de realizabilidad reflexiva, \textbf{CRAS}, evalúa una propuesta frente a una especificación de tarea $q_\tau$ con objetivo $\Psi_\tau$, restricciones $I$, presupuesto $B$, tolerancias y condiciones de promoción. La aplicación parcial
+\begin{equation}
+ \mathcal C_{\rm AI}:(X,q_\tau)\rightharpoonup(\sigma,\Omega,\kappa,K^\star,C^-,w^\star,C^+)
+\end{equation}
+devuelve diagnóstico, defectos, margen, profundidad y el certificado negativo o el testigo positivo con su certificado. Distingue realización, obstrucción, inaccesibilidad bajo presupuesto e información insuficiente. Cada puerta toma valores ordenados $F<U<P$ para fallo, indeterminación y aprobación.
+\tablecap{2}{Trece puertas no compensatorias. Cada fila evalúa la misma transición propuesta.}
+\begingroup\small\renewcommand{\arraystretch}{1.18}
+\par\noindent\begin{tabularx}{\linewidth}{@{}L{22mm}Y@{}}
+\toprule \head{Puerta}&\head{Condición de aprobación}\\\midrule
+\key{TYPE}&Los dominios, codominios y composiciones respetan los tipos.\\
+\key{EXPR}&El lenguaje expresa $w$ y el sistema de prueba expresa su certificado.\\
+\key{OBS}&La observación final resuelve las distinciones requeridas dentro de la tolerancia.\\
+\key{REAL}&Existe una realización admisible con los recursos declarados.\\
+\key{CAP}&La salida satisface el objetivo y el umbral originales.\\
+\key{COMP}&Una misma realización cumple todas las obligaciones simultáneamente.\\
+\key{VER}&El verificador actual acepta la evidencia del estado previo registrado.\\
+\key{SOUND}&La aceptación implica la propiedad bajo los supuestos del verificador.\\
+\key{ROBUST}&La propiedad se conserva en el conjunto de perturbaciones especificado.\\
+\key{SAFE}&La transición permanece dentro de la región segura definida.\\
+\key{AUTH}&La autoridad competente permite el cambio para esta versión y alcance.\\
+\key{NR}&Las capacidades críticas persisten y se revalidan sus certificados.\\
+\key{ANCHOR}&La prueba termina en raíces de confianza externas al cambio propuesto.\\
+\bottomrule
+\end{tabularx}\endgroup
+
+\sub{3.1\quad Semántica transaccional ternaria}
+Para $g\in\{F,U,P\}^{13}$ y con las precondiciones externas satisfechas, la decisión ordenada es $\RB<\HD<\CR$. Es la imagen del valor mínimo de las puertas,
+\begin{equation}
+ D(g)=\begin{cases}
+  \RB &\min g=F \quad\text{descartar o revertir el cambio},\\
+  \HD &\min g=U \quad\text{preservar el estado y pedir evidencia},\\
+  \CR &\min g=P \quad\text{adoptar la copia revalidada}.
+ \end{cases}
+\end{equation}
+Un fallo prevalece sobre una indeterminación. Si la supervisión invalida un certificado, la restauración conserva la traza. La revisión de recibos comprueba estructura y coherencia. La validez de cada puerta depende de la evidencia de la tarea.
+
+\nextp{closure}{Cierre reflexivo y no regresión}
+\sub{3.2\quad Promoción atómica}
+El procedimiento \textbf{TRACE}, integrado con CRAS en TOOMSAPP-CRAS, separa búsqueda, prueba, adopción y supervisión en 26 fases. Fija el estado previo y revalida la propuesta antes de adoptarla. Sean $I(S)$ el predicado de invariancia y $\mathcal C(S)$ las capacidades certificadas bajo contrato fijo. Para una prueba $\pi_t$ y vigencia relativa a la versión que produjo $\widehat S_t$,
+\begin{equation}
+ S_{t+1}=\begin{cases}
+ \widehat S_t&D(g)=\CR\ \land\ V_t(\widehat S_t,\pi_t)=P\ \land\ \op{fresh}(S_t),\\
+ S_t&\text{en otro caso}.
+ \end{cases}
+\end{equation}
+La prueba de vigencia vincula la escritura a la versión certificada. La regla RMF-098 exige revalidación tras la promoción. RMF-101 añade el crecimiento del repertorio certificado.
+
+\begin{theorem}[Teorema 3 (cierre reflexivo y no regresión)]
+Supónganse $I(S_0)$, verificación correcta, preservación de $I$ y revalidación de las capacidades protegidas en toda promoción, así como restauración del estado operativo ante cualquier fallo. Con un contrato de protección fijo, para todo $n$ finito,
+\begin{equation}
+ I(S_n),\qquad \mathcal C_{\rm crit}(S_0)\subseteq\mathcal C_{\rm crit}(S_n).
+\end{equation}\end{theorem}
+\begin{proof} Aplazar o revertir mantiene el estado operativo. Una promoción certifica ambas obligaciones sobre el mismo testigo y da $I(S_{t+1})$ e inclusión desde $t$ hasta $t+1$. La inducción y la transitividad dan el resultado. Si crece el conjunto protegido, el contrato nuevo debe incluir explícitamente las obligaciones anteriores.\end{proof}
+
+\sub{3.3\quad Certificado finito de factibilidad}
+El diagnóstico completo registra catorce coordenadas,
+\begin{equation}
+\begin{aligned}
+ D=(&D_{\rm obs},D_{\rm depth},D_{\rm comp},D_{\rm reach},D_{\rm meta},D_{\rm lgc},D_{\rm NR},\\
+    &D_{\rm anchor},D_{\rm dyn},D_{\rm world},D_{\rm gate},D_{\rm prov},D_{\rm fresh},D_{\rm atomic}).
+\end{aligned}
+\end{equation}
+Corresponden a observabilidad, profundidad, compatibilidad, alcanzabilidad, metarreparación, consistencia local-global, no regresión, anclaje, dinámica, validez externa, puertas, procedencia, vigencia y atomicidad. Toda coordenada obligatoria debe ser conocida y nula.
+
+\begin{proposition}[Factibilidad finita]
+Fijemos propuestas finitas, controles correctos y decidibles en cada coordenada obligatoria, adaptadores correctos y un grafo de prueba con raíces fiables. Exijamos recálculo desde el estado previo vigente y adopción atómica. Todo estado promovido es factible y la búsqueda exhaustiva termina.\end{proposition}
+\begin{proof} Cada coordenada aceptada tiene un certificado válido de valor cero. Recalcular todas sobre el mismo estado previo e instalar la propuesta de forma atómica transfiere la conjunción al estado adoptado. Un número finito de controles que terminan sobre un conjunto finito termina.\end{proof}
+
+\start{4}{}{Ocho resultados sobre expansión representacional}
+La serie de SupraTransformer (SCF-01 a SCF-08) separa pérdida de información y restricciones de expresión, construcción y verificación. El resultado final establece cómo ensayar un constructor fijo en otra familia de tareas.
+\begin{proposition}[SCF-01. Obstrucción relativa a la tarea]
+El teorema 1 caracteriza la recuperación exacta. En el caso lineal el coste escalar de la reparación libre es $\dim C(\ker M)$. El criterio se aplica también a la observación del verificador.\end{proposition}
+\begin{proposition}[SCF-02. Profundidad de interacción]
+Para una función en un cubo booleano sea $1_B$ el indicador del subconjunto $B$ y sea $k=|S|$. La diferencia mixta y su cota de aproximación son
+\begin{equation}
+ \Delta_S f=\sum_{B\subseteq S}(-1)^{k-|B|} f(1_B),\qquad
+ \Delta_S g=0,\quad|\Delta_S f|=\delta\ \Longrightarrow\
+ \delta\le 2^k\|f-g\|_\infty .
+\end{equation}\end{proposition}
+\begin{proof} Restamos el desarrollo de $g$ y acotamos sus $2^k$ sumandos por el error uniforme. La paridad de tres bits tiene interacción de tercer orden no nula y un polinomio multilineal cuadrático tiene tercera diferencia nula. Otro ejemplo es la matriz de Gram de una columna para $x$ y $-x$. Coincide para ambos, mientras una coordenada cúbica no nula invierte su signo. Los ejemplos dependen de las respuestas admisibles.\end{proof}
+\begin{proposition}[SCF-03. Realización conjunta]
+Sea $W=\{a,b\}$ con conjuntos factibles $\{a\}$ y $\{b\}$. Ambos son no vacíos y su intersección es vacía. La existencia individual por obligación permite este caso sin realización común.\end{proposition}
+\begin{proposition}[SCF-04. Alcanzabilidad, construcción y prueba]
+Sean $B$ el cierre construible y $C=\{w\in B:V(w)=P\}$. Entonces $C\subseteq B$, con inclusión estricta si alguna prueba necesaria para un $w$ construible queda fuera del alcance de $V$. Aumentar el presupuesto y ampliar el reconocimiento de pruebas resuelven restricciones distintas.\end{proposition}
+\begin{proposition}[SCF-05. Conservación de distinciones diagnósticas]
+Los vectores $(P,F)$ y $(F,P)$ tienen igual suma bajo cualquier puntuación aditiva simétrica. Sus fallos requieren reparaciones opuestas. Una codificación inyectiva del vector preserva la distinción.\end{proposition}
+\begin{proposition}[SCF-06. Coexpansión del verificador]
+Si $T_V(a)=T_V(b)$ y la validez difiere, todo decisor determinista basado en $T_V$ da la misma respuesta. El teorema 1 exige otra observación o restringir el dominio.\end{proposition}
+\begin{proposition}[SCF-07. Progreso transaccional]
+El teorema 3 preserva capacidades en secuencias finitas. La inclusión estricta requiere certificar una capacidad externa al repertorio previo.\end{proposition}
+\begin{proposition}[SCF-08. Reutilización fija]
+Tras la selección, se fijan constructor, intérprete y contrato. Se evalúan sobre otras familias sin nueva síntesis. El control reservado del experimento [2] registró una reducción media de $0.521283$ en su puntuación.\end{proposition}
+
+\nextp{boolean}{Expansión booleana completa en tres entradas}
+\sub{4.1\quad El lenguaje antes y después de la extensión}
+Tomemos $X=\{0,1\}^3$, las constantes $0,1$ y las tres proyecciones como semillas. Sea $\op{Cl}(M)$ el menor conjunto que las contiene y es cerrado por composición con los operadores binarios de $M$. Definimos
+\begin{equation}
+ M_0=\{\land,\lor\},\quad g(a,b)=a\land\neg b,\quad
+ C_0=\op{Cl}(M_0),\quad C_1=\op{Cl}(M_0\cup\{g\}).
+\end{equation}
+\begin{theorem}[Teorema 4 (cierre booleano)]
+$C_0$ contiene exactamente las veinte funciones monótonas de tres variables. El cierre ampliado $C_1$ contiene las 256 funciones booleanas.\end{theorem}
+\begin{proof} La conjunción y la disyunción preservan la monotonía. Cada punto positivo mínimo de una función monótona aporta una conjunción de sus coordenadas activas. La disyunción de esos términos recupera la función. La conjunción y disyunción vacías proporcionan las constantes. Los puntos mínimos forman una anticadena.
+
+El cubo contiene una anticadena vacía, ocho unitarias y nueve pares incomparables. Los tres puntos de peso uno aportan tres pares y los de peso dos, otros tres. Cada soporte unitario es incomparable con su complemento. Un par mixto de soportes complementarios excluye un tercer punto incomparable. Las dos capas intermedias son las únicas ternas. No caben cuatro puntos mutuamente incomparables. Por tanto, $1+8+9+2=20$.
+
+En el orden $00,01,10,11$, el vector de verdad de $g$ es $(0,0,1,0)$. El par $10\le 11$ viola la monotonía. Como $g(1,b)=\neg b$, la extensión expresa todo minitérmino completo y su disyunción con cualesquiera otros. Las ocho filas de entrada dan $2^8=256$ tablas de verdad.\end{proof}
+\begin{center}
+\begin{tikzpicture}
+\draw[black] (0,0) rectangle (1.1,.64);
+\draw[black] (1.1,0) rectangle (14.08,.64);
+\node[font=\small\bfseries,text=black] at (.55,.32) {20};
+\node[font=\small\bfseries,text=black] at (7.59,.32) {236 funciones adicionales};
+\node[tinylabel,anchor=west] at (0,-.34) {Cierre original};
+\node[tinylabel,anchor=east] at (14.08,-.34) {Cierre ampliado \quad 256 funciones};
+\end{tikzpicture}
+\end{center}
+\figcap{3}{La entrada permanece fija. Un solo operador adicional cambia las funciones expresables. El apéndice B1 verifica el cierre por máscaras y enumera independientemente las funciones monótonas.}
+
+\sub{4.2\quad Profundidad, orden y terminación}
+La gramática de reparaciones $W$ puede ampliarse a $W^+=W\cup\Delta W$ cuando las reparaciones de primer orden resultan inviables. Para el cierre $\mathcal K^{(b)}$ disponible tras $b$ niveles de extensión, la profundidad arquitectónica certificada es
+\begin{equation}
+ D_{\rm arch}(Z)=\min\{b\in\mathbb N:Z\in\mathcal K^{(b)}\},\qquad\min\varnothing=+\infty .
+\end{equation}
+Un rango natural estrictamente decreciente acota los ascensos por su valor inicial. La jerarquía XIM-TOWER usa esta profundidad. Su criterio T12-STRONG exige un metaconstructor externo al cierre generador anterior y reutilización demostrada. Aquí $g$ está disponible en el lenguaje anfitrión y queda fuera de $C_0$. El orden importa para la tarea. La relación $uv\ne vu$ puede coexistir con $\Psi(uvx)=\Psi(vux)$ para todo $x$. Las distribuciones de entrada iguales también conservan su igualdad al integrar contra un canal común.
+
+
+\start{5}{}{Memoria gobernada y testigo común}
+La \textbf{arquitectura persistente de microestados abiertos (POMA)} separa el conocimiento revisable $M_t$ del registro acumulativo de procedencia $\mathcal L_t$. Su variante cuántica POMA-Q registra instrumento, configuración de medida, supuestos, resultados, incertidumbres, canales y verificaciones asociadas. Denotemos por $\pi_t$ un certificado y por $\mathcal C_t$ el conjunto de capacidades,
+\begin{equation}
+ M_{t+1}=\op{Update}(M_t,w_t),\qquad
+ \mathcal L_{t+1}=\mathcal L_t\mathbin{\|}(\Psi_t,w_t,\pi_t,\mathcal C_t,\mathcal C_{t+1}).
+\end{equation}
+La concatenación conserva la razón de cada cambio incluso cuando se revisa su conclusión. Una operación fallida puede entrar en el historial de intentos manteniendo intactos la versión adoptada y el registro de capacidades.
+
+\sub{5.1\quad Puente tipado y alcance de la evidencia}
+\begin{definition}El estado de evidencia distingue construcción, demostración, verificación, autorización, validez externa y elegibilidad transaccional. Una conversión tipada $\beta$ declara el conjunto $I_\beta$ de coordenadas que puede modificar,
+\begin{equation}
+ E=(B,P,V,A,W,C),\qquad \forall j\notin I_\beta,\quad E_j(\beta(e))=E_j(e).
+\end{equation}\end{definition}
+Una ejecución finita aporta construcción y verificación para las entradas muestreadas ($B=V=1$). La proposición universal ocupa otra coordenada ($P=0$ hasta su demostración). La asignación $P\gets V$ confundiría ambos dominios. El puente tipado TypedBridge admite cambiar $P$ cuando la prueba aportada cubre el dominio cuantificado.
+
+Sus doce controles evalúan tipo, alcance, supuestos, procedencia, verificación, anclaje, autorización, validez externa, no regresión, vigencia, testigo común y aplicabilidad. Con controles binarios aplicables $c_j$,
+\begin{equation}
+ D_\beta=(1-c_j)_{j=1}^{12},\qquad \|D_\beta\|_0=0\ \Longleftrightarrow\ \text{aceptación}.
+\end{equation}
+\begin{proposition}[Proposición 5 (colisión de evidencia)]
+Sean $h$ una codificación de evidencia y $g$ la decisión válida. Si $h(e_1)=h(e_2)$ pero $g(e_1)\ne g(e_2)$, toda regla $d\circ h$ clasifica mal al menos una entrada.\end{proposition}
+\begin{proof} Ambas entradas reciben la misma decisión, que difiere de al menos una etiqueta exigida. Es el criterio de fibras aplicado al supervisor.\end{proof}
+
+\sub{5.2\quad De la factibilidad individual a la simultánea}
+Un testigo por obligación da $\forall j\,\exists w_j\in\F_j$. Un testigo común exige $\exists w\,\forall j,\ w\in\F_j$. Para acciones aceptables $A_\varepsilon(x)$, una observación compartida $z$ y pérdidas $e_j$ en una clase factible común $\Rec$, definimos
+\begin{equation}
+ K_\varepsilon(T;z)=\bigcap_{x\in F_T(z)} A_\varepsilon(x),\qquad
+ \Gamma_{\rm joint}=\inf_{r\in\Rec}\max_j(e_j(r)-e_j^\star),\qquad e_j^\star=\inf_{r\in\Rec}e_j(r).
+\end{equation}
+Con óptimos finitos e ínfimo conjunto alcanzado, la brecha nula equivale a un minimizador común porque cada exceso es no negativo. Tomar $e_1(r)=e_2(r)=r$ en $0<r<1$ da brecha nula sin minimizador.
+
+\nextp{fusion}{Transporte de certificados y adquisición de información}
+\sub{5.3\quad Fusión y compatibilidad local-global}
+El \textbf{motor de fusión XIMIOX (XFE)} descompone la tarea, transporta certificados mediante adaptadores $f_j:W\to W_j$ y reúne la evidencia en un espacio común. Su salida factible es $\bigcap_j f_j^{-1}(\F_j)$. El núcleo matemático \textbf{UMK} comprueba la cubierta, la coincidencia en solapamientos, la existencia del pegado y el contrato global,
+\begin{equation}
+ \gate{COMP}_{\rm LG}=\gate{COV}\land\gate{MATCH}\land\gate{GLUE}\land\gate{GLOBAL}.
+\end{equation}
+La coincidencia puede ser vacua. Supongamos que una sección sobre dos puntos exige valores iguales y que las secciones unitarias son libres. Las asignaciones $0$ y $1$ coinciden en la intersección vacía y carecen de extensión admisible. En un haz, el axioma de pegado aporta la extensión. UMK-Q busca un canal global con las restricciones especificadas. La regla ORTHOTELOS delimita las consecuencias respaldadas por la evidencia transportada, el contrato y la autoridad.
+
+\sub{5.4\quad Recuperación de la información necesaria}
+El criterio de suficiencia LIMINIS determina si las observaciones fijan $\Psi$. La formulación ANAGNORISIS--LIMINIS emplea sondas $\{r_j\}$ que separan pares. Selecciona un subconjunto $J$ de coste mínimo sujeto a
+\begin{equation}
+ \forall (x,y)\in H_\Psi(T),\quad \exists j\in J:\ r_j(x)\ne r_j(y).
+\end{equation}
+El teorema 1 prueba que la condición es necesaria y suficiente para decodificar exactamente a partir de la lectura aumentada. El coste y las sondas admisibles determinan las coberturas realizables.
+
+La adquisición secuencial ANAGNORISIS emplea $s=(\mu,q)$ con creencia $\mu$ y configuración de acceso $q$. Bajo la acción $a$, el núcleo $K_a$ aporta información y $\Gamma_a$ cambia el acceso futuro. Sea $P_a$ la combinación de esos efectos. A horizonte finito, con recompensa $r_t$ y descuento $\gamma$, se cumple
+\begin{equation}
+ J_t(s)=\max_{a\in A_{\rm adm}(s)}
+ \left\{r_t(s,a)+\gamma\sum_{s'}P_a(s'\mid s)J_{t+1}(s')\right\}.
+\end{equation}
+La admisibilidad exige permanecer en la región permitida y alcanzar el objetivo con el criterio de probabilidad fijado. Medir puede mejorar la estimación actual y eliminar una opción futura.
+
+\sub{5.5\quad Adquisición cuántica}
+En ANAGNORISIS-Q un instrumento $\{\mathcal I_y\}$ contiene mapas completamente positivos cuya suma preserva la traza. El resultado $y$ tiene probabilidad $p_y=\Tr\mathcal I_y(\rho)$ y estado condicional $\mathcal I_y(\rho)/p_y$ para $p_y>0$. En LIMINIS-Q los efectos medibles generan el espacio visible $\mathcal V$. Los estados $\rho,\sigma$ coinciden sobre ellos si y solo si $\rho-\sigma\in\mathcal V^\perp$ en el producto de Hilbert--Schmidt. Un efecto añadido $E$ los separa exactamente cuando $\Tr(E(\rho-\sigma))\ne0$.
+
+\nextp{inverse}{Reconstrucción e identidad funcional}
+\sub{5.6\quad NEXOMA-AC y geometría de la fibra}
+Un canal puede conservar un rasgo aunque la señal completa sea irrecuperable. En NEXOMA-AC el receptor observa $y=Tx+\eta$ y elige una reconstrucción equilibrando el ajuste a $y$ con una penalización $R$. Certificar una tarea requiere además comprobar que su valor sobrevive a la transmisión. Para $T:\R^d\to\R^m$ lineal, $\lambda>0$ y un conjunto admisible $K$, escribimos
+\[
+ \widehat x_\lambda\in\argmin_{z\in K}\{\|Tz-y\|_2^2+\lambda R(z)\},
+ \qquad K_\epsilon(y)=\{z\in K:\|Tz-y\|_2\le\epsilon\}.
+\]
+\begin{proposition}[Error de reconstrucción en la tarea]
+Si $K$ es compacto no vacío y $R$ es continua, se alcanza el mínimo. Si $x,\widehat x_\lambda\in K_\epsilon(y)$, $C=DT$ es lineal y $\|D\|\le L$, entonces
+\[
+ \|C\widehat x_\lambda-Cx\|\le 2L\epsilon.
+\]
+\end{proposition}
+\begin{proof}
+La continuidad sobre un compacto garantiza el mínimo. Aplicamos $D$ a $T\widehat x_\lambda-y+y-Tx$. Cada residuo tiene norma a lo sumo $\epsilon$. La submultiplicatividad y la desigualdad triangular dan la cota.
+\end{proof}
+Con ruido nulo, la constancia de $\Psi$ en $K_0(y)$ es el criterio exacto de LIMINIS para esa fibra. Es esencial comprobar el residuo del minimizador elegido. Para un objetivo métrico general, la incertidumbre relevante es
+\[
+ \Delta_\Psi(y,\epsilon)=\sup_{x,z\in K_\epsilon(y)}d_Y(\Psi(x),\Psi(z)).
+\]
+En una fibra factible no vacía, el peor error de toda respuesta es al menos $\Delta_\Psi/2$ por la sección 1.4. Evaluar $\Psi$ en una reconstrucción factible da error a lo sumo $\Delta_\Psi$.
+
+\sub{5.7\quad Qué sonda conviene adquirir}
+Para $X$ finito, ANAGNORISIS puede evaluar una sonda $r$ por la reducción de conflictos $G(r)=|H_\Psi(T)|-|H_\Psi((T,r))|$. Cada par eliminado tiene valores de sonda distintos. La cobertura exacta de la sección 5.4 consiste en seleccionar una unión de esos conjuntos de pares. A horizonte fijo, la recursión de esa sección se obtiene al condicionar al estado siguiente y maximizar la suma de recompensa inmediata y futura. La inducción hacia atrás desde $J_H=0$ da optimalidad para conjuntos finitos de estados y acciones con acciones admisibles no vacías.
+
+\nextp{assembly}{Orden de interacción, memoria y certificados conjuntos}
+\sub{5.8\quad Detección por orden de interacción}
+El criterio EXTREMAL-$\varphi$ usa diferencias mixtas para separar un objetivo de una clase de respuestas restringida. Sea $\mathcal P_k$ la clase de polinomios multilineales reales de grado a lo sumo $k$ en el cubo booleano. Si $|S|>k$,
+\[
+ \inf_{g\in\mathcal P_k}\|f-g\|_\infty\ \ge\ 2^{-|S|}|\Delta_S f|.
+\]
+\begin{proof}
+Cada monomio de $g$ omite una variable de $S$. Emparejamos en la suma alternada los subconjuntos que difieren solo en ese índice. Sus términos se cancelan y $\Delta_S g=0$. Aplicamos SCF-02. En particular, el desarrollo de $(1-\prod_j(1-2x_j))/2$ exhibe la interacción de orden completo de la paridad.
+\end{proof}
+\sub{5.9\quad Preservación del registro de una medida}
+Un resultado del instrumento de la sección 5.5 define un evento POMA-Q. Para $p_y>0$ se registran los ajustes $\theta$, el canal $\mathcal N$, la incertidumbre $u$ y la verificación $\pi$ junto con la especificación del estado condicional,
+\[
+ e_y=(\theta,\mathcal N,y,p_y,u,\pi),\quad
+ \rho_y=\mathcal I_y(\rho)/p_y,\quad
+ (M',\mathcal L')=(\op{Update}(M,e_y),\mathcal L\mathbin{\|}e_y).
+\]
+El registro conserva la regla de preparación y actualización. Tomando trazas se obtiene $\Tr\rho_y=1$. El prefijo de $\mathcal L'$ de longitud $|\mathcal L|$ es $\mathcal L$. Por inducción, cada ajuste y resultado anterior persiste en toda secuencia finita de actualizaciones registradas.
+\sub{5.10\quad Fusión bajo un contrato global}
+Para una cubierta $\{U_j\}$ sean $f_j$ las restricciones del candidato global y $G$ el predicado global. El motor de fusión XIMIOX y el núcleo local-global seleccionan conjuntamente
+\[
+ \mathcal F_{\rm XFE}=\bigcap_j f_j^{-1}(\mathcal F_j),\qquad
+ \mathcal F_{\rm UMK}=\{w\in\mathcal F_{\rm XFE}:G(w)=1\}.
+\]
+\begin{proof}
+Un testigo global induce secciones locales compatibles por composición de restricciones. Recíprocamente, elijamos secciones factibles que coincidan en cada solapamiento. Bajo el axioma de haz se pegan de forma única en $w$. Sus restricciones lo sitúan en la primera intersección. Evaluar $G$ decide su pertenencia a la segunda. Para sistemas de restricción generales, la existencia del pegado es una obligación explícita.
+\end{proof}
+\start{6}{}{Expansión del observador cuántico}
+El procedimiento de ampliación de la gramática del observador cuántico \textbf{QOGE} determina qué respuestas hermíticas $R$ se obtienen de un observable hermítico $A$ por evolución infinitesimal bajo un generador hermítico $H$. En dimensión finita el problema inverso es
+\begin{equation}
+ \mathcal L_A(H)=\frac{i}{\hbar}[H,A]=R,\qquad \hbar>0.
+\end{equation}
+\sub{6.1\quad Observables fijos y de libre elección}
+Para $A$ fijo con autovalores $a_j$, la entrada $(j,k)$ de $[H,A]$ es $(a_k-a_j)H_{jk}$. Así, $R_{jk}=0$ cuando $a_j=a_k$. Esto incluye cada entrada de un bloque degenerado. La condición es suficiente. Elijamos
+\begin{equation}
+ H_{jk}=\begin{cases}
+ -i\hbar R_{jk}/(a_k-a_j)&a_k\ne a_j,\\
+ 0&a_k=a_j .
+ \end{cases}
+\end{equation}
+La hermiticidad de $R$ da $H_{kj}=\overline{H_{jk}}$. Toda otra solución suma un operador hermítico que conmuta con $A$, pues la diferencia pertenece a $\ker\mathcal L_A$.
+
+\begin{theorem}[Teorema 6 (inversión con observable libre)]
+Para un objetivo hermítico de dimensión finita existe un par de operadores hermíticos $H,A$ que realiza la respuesta prescrita si y solo si $\Tr R=0$.\end{theorem}
+\begin{proof} La ciclicidad anula la traza del conmutador. Recíprocamente, diagonalizamos $R=U\Lambda U^\dagger$. Elegimos la matriz de Fourier $F_{jk}=e^{2\pi ijk/d}/\sqrt d$ en dimensión $d$. Cada entrada de $F$ tiene módulo al cuadrado $1/d$, por lo que toda entrada diagonal de $F^\dagger\Lambda F$ es $\Tr R/d=0$. En la base $UF$ elegimos $A$ diagonal de espectro simple. Se aplica la inversa por entradas anterior. Conjugar ambos operadores a la base original preserva la identidad del conmutador.\end{proof}
+
+\sub{6.2\quad Una dirección de salida del subespacio invisible}
+Tomemos $\hbar=1$ y sea $R$ la proyección ortogonal de una diferencia de estados sobre el subespacio invisible. Si $I\in\mathcal V$, entonces $\Tr R=0$. Para $A(t)=e^{itH}Ae^{-itH}$, la derivación da
+\begin{equation}
+ \left.\frac{d}{dt}\Tr(A(t)R)\right|_{t=0}
+ =\Tr(i[H,A]R)=\Tr(R^2)=\|R\|_{\rm HS}^2 .
+\end{equation}
+La derivada es positiva para $R\ne0$ y cuantifica la respuesta en la dirección perdida. Un instrumento fijo restringe el observable y el generador accesible. La realización exige comprobar su admisibilidad. Por ejemplo, un objetivo diagonal no nulo de traza cero en la base propia de un $A$ fijo no degenerado incumple la condición de bloque, aunque el teorema 6 permite otro observable.
+
+\nextp{syndromes}{Interacciones bilineales y recuperación coherente}
+\sub{6.3\quad Extracción de una interacción mixta}
+El cálculo QOGE-06B aísla una interacción bilineal sobre el cuerpo binario. Para $F(a,b)=a^\top M b\oplus u^\top a\oplus v^\top b\oplus c$, donde $\oplus$ es la suma módulo dos,
+\begin{equation}
+ F(a,b)\oplus F(a,0)\oplus F(0,b)\oplus F(0,0)=a^\top M b .
+\end{equation}
+Cada término afín aparece un número par de veces y se cancela. Evaluar en pares de vectores coordenados recupera cada entrada de $M$. El apéndice B2 recorre las ocho matrices simétricas de diagonal nula en dimensión tres, todos los términos afines y cada par de entradas.
+
+\sub{6.4\quad Condición escalar de síndrome}
+El marco de recuperación \textbf{SYNECHEIA-Q} considera una isometría $V:\HH_L\to\HH_P$, la codificación $\Enc(\rho)=V\rho V^\dagger$ e isometrías de síndrome $V_s$ que satisfacen $\sum_s V_s V_s^\dagger=I_P$. El mapa
+\begin{equation}
+ \Rec(\sigma)=\sum_s V_s^\dagger\sigma V_s
+\end{equation}
+es completamente positivo y preserva la traza por la misma relación de completitud.
+\begin{theorem}[Teorema 7 (recuperación coherente)]
+Supóngase que un espacio lineal de errores $\mathcal E$ cumple $V_s^\dagger E V=c_s(E)I_L$ para cada $s$ y $E\in\mathcal E$. Si un canal de ruido $\N$ que preserva la traza admite operadores de Kraus $E_\alpha\in\mathcal E$, entonces
+\begin{equation}
+ \Rec\circ\N\circ\Enc=\id_L .
+\end{equation}\end{theorem}
+\begin{proof} La condición escalar se extiende desde toda familia generadora a su envolvente lineal. Sustituimos la descomposición de Kraus y obtenemos
+\begin{equation}
+ \sum_{s,\alpha}V_s^\dagger E_\alpha V\rho V^\dagger E_\alpha^\dagger V_s
+ =\sum_{s,\alpha}|c_s(E_\alpha)|^2\rho .
+\end{equation}
+Tomar la traza sobre una matriz de densidad obliga al factor escalar a valer uno. La linealidad da la identidad en todo el espacio de operadores, incluidas las coherencias fuera de la diagonal. En $n$ bloques, los coeficientes de síndrome se multiplican para tensores simples. Toda combinación lineal conserva la condición escalar. Esto incluye ruido correlacionado cuyos operadores de Kraus pertenezcan al espacio tensorial generado.\end{proof}
+
+\sub{6.5\quad Dimensiones y modelo de error}
+Para la construcción de nueve cúbits físicos por cúbit lógico, las dimensiones son
+\[
+ \dim\HH_{P,n}=2^{9n},\qquad\dim\HH_{L,n}=2^n,\qquad\dim\mathcal E_n=2^{16n}.
+\]
+El último recuento usa la independencia lineal de los operadores de Pauli seleccionados. La prueba de recuperación usa su acción sobre el código mediante la condición escalar. El apéndice C realiza explícitamente el mecanismo de síndromes y ensaya una inversión lógica ajena a la familia de errores.
+
+\nextp{control}{Control lógico compatible y estabilidad}
+\sub{6.6\quad Un control compatible con la codificación}
+Para una unitaria lógica $U$ sea $P=VV^\dagger$. La extensión unitaria al espacio físico satisface
+\begin{equation}
+ \widetilde U=VUV^\dagger+(I-P),\qquad \widetilde U V=VU .
+\end{equation}
+Los sumandos actúan en subespacios ortogonales y el primero es unitario en la imagen de $V$. Por tanto, $\widetilde U$ es unitaria. Con $\Ad_U(\rho)=U\rho U^\dagger$, al sustituir en el teorema 7 obtenemos
+\begin{equation}
+ \boxed{\Rec\circ\N\circ\Ad_{\widetilde U}\circ\Enc=\Ad_U.}
+\end{equation}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[unit,minimum width=21mm] (a) at (0,0){Entrada lógica\\$\rho$};
+\node[unit,minimum width=27mm] (b) at (5.8,0){Código\\$V\rho V^\dagger$};
+\node[unit,minimum width=38mm] (c) at (11.8,0){Código controlado\\$VU\rho U^\dagger V^\dagger$};
+\node[unit,minimum width=32mm] (d) at (11.8,-1.92){Salida con ruido\\$\mathcal N(\cdot)$};
+\node[unit,minimum width=32mm] (e) at (5.8,-1.92){Salida lógica\\$U\rho U^\dagger$};
+\draw[flow](a)--node[above,tinylabel]{$\Enc$}(b);
+\draw[flow](b)--node[above,tinylabel]{$\Ad_{\widetilde U}$}(c);
+\draw[flow](c)--node[right,tinylabel]{$\N$}(d);
+\draw[flow](d)--node[above,tinylabel]{$\Rec$}(e);
+\draw[flow,draw=black] (a.south) |- node[pos=.70,above,tinylabel,text=black] {$\Ad_U$} (e.west);
+\end{tikzpicture}
+\end{center}
+\figcap{4}{Ambos caminos implementan el mismo canal lógico. La ruta corta expresa la especificación y la larga presenta las operaciones físicas que la realizan.}
+El alfabeto de puertas $\{H,S,T,\mathrm{CNOT}\}$ comprende Hadamard, fase de cuarto de vuelta, fase de octavo de vuelta y negación controlada. Aquí $H$ denota la puerta de Hadamard. Bajo el supuesto habitual de densidad proyectiva de Clifford más $T$ con acceso a los pares necesarios, la síntesis aproximada aporta un error de control independiente del término de recuperación. La identidad vale para cada control implementado idealmente.
+
+\sub{6.7\quad Estabilidad en norma diamante}
+La norma diamante es el supremo de la norma traza inducida tras adjuntar un canal identidad en un sistema de referencia. Si $\|\N'-\N\|_\diamond\le\delta$, la submultiplicatividad y la norma diamante unitaria de los canales completamente positivos que preservan la traza dan
+\begin{equation}
+ \|\Rec\N'\Enc-\id_L\|_\diamond
+ \le \|\Rec\|_\diamond\,\delta\,\|\Enc\|_\diamond=\delta.
+\end{equation}
+Para $m$ etapas denotemos los canales reales e ideales por $\Phi'_j,\Phi_j$. Sustituirlos uno a uno da
+\[
+ \Phi'_m\cdots\Phi'_1-\Phi_m\cdots\Phi_1
+ =\sum_{j=1}^m \Phi'_m\cdots\Phi'_{j+1}(\Phi'_j-\Phi_j)\Phi_{j-1}\cdots\Phi_1 .
+\]
+Cada sumando tiene norma diamante a lo sumo $\delta_j$ bajo la cota de su etapa. El total es a lo sumo $\sum_{j=1}^m\delta_j$. El argumento requiere cotas componibles y admite dependencia estadística.
+
+
+\nextp{capacity}{Del lenguaje ampliado al control reversible}
+\sub{6.8\quad Recuento de clases funcionales anidadas}
+Consideremos polinomios multilineales de cuatro bits sobre el cuerpo binario, de grado a lo sumo $k$. Los monomios de soportes $S$ forman una base por inversión en el retículo de subconjuntos. Evaluar en $1_B$ suma precisamente los coeficientes de los soportes contenidos en $B$. Por inclusión se obtiene una transformación triangular con diagonal unitaria. Para $k=1,2,3,4$, las dimensiones y cardinalidades son
+\begin{equation}
+ d_k=\sum_{j=0}^k \binom{4}{j}\in\{5,11,15,16\},\qquad
+ |\mathcal R_k|=2^{d_k}\in\{32,2\,048,32\,768,65\,536\}.
+\end{equation}
+\tablecap{3}{Clases de funciones de cuatro bits. Cada elemento de base añadido aporta un coeficiente binario libre.}
+\par\noindent\begin{tabularx}{\linewidth}{@{}L{18mm}Yrr@{}}
+\toprule \head{Grado}&\head{Interacciones permitidas}&\head{Dimensión}&\head{Funciones}\\\midrule
+1 & Constante y bits individuales &5&32\\
+2 & Productos de pares &11&2.048\\
+3 & Productos de ternas &15&32.768\\
+4 & Producto de los cuatro bits &16&65.536\\\bottomrule
+\end{tabularx}
+
+\sub{6.9\quad Conservación de inclusiones estrictas}
+Una función booleana clásica puede enviar varias entradas a una misma salida. Conservar la entrada y utilizar un bit de destino $y$ da una operación reversible sobre la base computacional,
+\begin{equation}
+ U_f\ket{x,y}=\ket{x,y\oplus f(x)},\qquad U_f^2=I .
+\end{equation}
+\begin{proof} Cada $U_f$ permuta la base. Aplicar dos veces la misma inversión recupera $y$, de modo que la permutación es su propia inversa. Si $f\ne g$, elegimos $x$ con $f(x)\ne g(x)$ y tomamos $y=0$. Los controles actúan de forma distinta. Así, $f\mapsto U_f$ es inyectiva y preserva las inclusiones estrictas de las cuatro clases.\end{proof}
+El factor total de expansión es $2^{16-5}=2\,048$. El apéndice B2 enumera las $65\,536$ funciones y las $32$ entradas de base de cada una. La linealidad extiende la identidad a superposiciones. La elevación física de la sección 6.6 conserva esa operación bajo el canal de ruido declarado.
+
+\note{\head{Dos experimentos booleanos.} En tres entradas se modifica el vocabulario de operadores y se obtienen 20 y 256 funciones. En cuatro entradas se modifica el grado de interacción y se estudian los controles reversibles. Cada experimento tiene su propio dominio, repertorio y criterio de verificación.}
+
+\start{7}{}{Cinco teoremas del modelo finito}
+La arquitectura de superinteligencia artificial (ASI ARCHITECTURE) coordina observación, reparación, adquisición y certificación. Su modelo finito, \textbf{ASI-FIN}, estudia cinco preguntas sobre una observación dada y un espacio finito de intervenciones. Las tres primeras conciernen a suficiencia y coste. Las dos últimas estudian las historias de una política y de un registro transaccional.
+
+\begin{theorem}[Teorema A (suficiencia)]
+Para un conjunto finito $X$, una observación $T:X\to Z$ y una tarea $\Psi:X\to Y$, existe un decodificador $d:T(X)\to Y$ que satisface $d\circ T=\Psi$ si y solo si $\Psi$ es constante en cada fibra de $T$.\end{theorem}
+\begin{proof} Entradas iguales de $d$ producen salidas iguales. Recíprocamente, definimos $d(z)$ como el valor común de la tarea en la fibra de $z$. Queda bien definido en $T(X)$ y da la factorización.\end{proof}
+
+\begin{theorem}[Teorema B (dos sondas binarias)]
+Si cada fibra contiene a lo sumo cuatro valores objetivo y la gramática permite codificar sus clases con dos bits, bastan dos sondas binarias. Para $X=\{(t,a,b)\in\{0,1\}^3\}$ y $T(t,a,b)=t$, las sondas $a,b$ bastan para toda tarea.\end{theorem}
+\begin{proof} Numeremos las clases objetivo de cada fibra desde cero hasta tres como máximo. Los dos dígitos binarios del índice junto con $T$ identifican la clase. Aplicamos el teorema A. En el ejemplo se recupera el estado completo. Con cuatro valores objetivo en una fibra, una sonda binaria resulta insuficiente por el principio del palomar.\end{proof}
+
+\begin{theorem}[Teorema C (síntesis de coste mínimo)]
+Asignemos un coste real a cada uno de los ocho subconjuntos de tres sondas. Con una prueba exacta de factibilidad y un factible no vacío, el primer subconjunto factible en orden de coste no decreciente minimiza el coste.\end{theorem}
+\begin{proof} Una solución más barata habría aparecido antes. Si fallan los ocho subconjuntos, la gramática es inviable. El apéndice A2 usa $a,b,a\oplus b$ con coste por cardinalidad, compara factorización y conflictos por pares y verifica cuatro presupuestos.\end{proof}
+
+\begin{theorem}[Teorema D (acceso endógeno)]
+Dos hipótesis con igual ley inicial de observación e iguales núcleos condicionales del registro siguiente en cada historia alcanzable y acción admisible inducen leyes de historial idénticas bajo una política común.\end{theorem}
+\begin{proof} La acción siguiente mezcla la misma política sobre historias de igual distribución. Componer con iguales núcleos condicionales preserva las leyes conjuntas. Por inducción hay igualdad a todo horizonte finito. Toda decisión medible del historial tiene por tanto igual distribución. El ejemplo compara cuatro pasos con y sin filtración del estado oculto.\end{proof}
+
+\begin{theorem}[Teorema E (invariantes de versión e historial)]
+La versión inicial coincide con la longitud del registro. Cada promoción autorizada añade una entrada e incrementa en uno la versión. Los intentos fallidos conservan ambas. La igualdad y el prefijo inicial son invariantes.\end{theorem}
+\begin{proof} Cada rama modifica ambas cantidades en la misma medida. La concatenación conserva el prefijo. La inducción incluye intentos fallidos por una versión de base obsoleta.\end{proof}
+
+\nextp{policy}{Cobertura de tareas y autoexpansión certificada}
+\sub{7.1\quad Especificación del objetivo científico}
+Para una familia de tareas $\mathcal T$, presupuesto $B$, pérdidas $\ell_\tau$ y tolerancias $\varepsilon_\tau$, un criterio de cobertura de la inteligencia artificial general (AGI) es
+\begin{equation}
+ \exists \pi\in\Pi_B\quad\forall\tau\in\mathcal T,\qquad
+ \mathbb E_\tau[\ell_\tau(\pi)]\le\varepsilon_\tau .
+\end{equation}
+Una política común ha de cumplir todos los umbrales bajo el modelo de acceso fijado. Su especialización cuántica adquiere información mediante instrumentos admisibles. El cuantificador de cobertura se conserva.
+
+SupraTransformer estudia si una transformación incorpora una capacidad externa al cierre certificado actual preservando las garantías anteriores. La \textbf{superinteligencia artificial cuántica} integra esta ampliación con observabilidad cuántica, control físico, recuperación, memoria y certificación bajo testigo común. La variable de desempeño es el repertorio de transformaciones certificadas para una familia declarada de tareas.
+
+\sub{7.2\quad Dos funciones y una especialización cuántica}
+\textbf{Selección entre tareas.} La arquitectura XIMIOX--SUPRA elige una reparación factible para una familia de tareas. Un criterio minimiza el peor exceso de pérdida de la política $\pi_w$ asociada a $w$,
+\begin{equation}
+ \mathcal S(\mathcal T,G)=\argmin_{w\in\F_\Theta(G)}\ 
+ \sup_{\tau\in\mathcal T}\big(\mathbb E_\tau[\ell_\tau(\pi_w)]-\varepsilon_\tau\big).
+\end{equation}
+Si se alcanza el ínfimo existe un testigo minimizador. Para varios costes, la sección 2.7 especifica el conjunto de Pareto.
+
+\textbf{Generación de propuestas.} El proponente ASTRA/AGI sugiere cambios del lenguaje de transformaciones $W$, las metarreglas $M$, la tarea $q$ y el contrato $\Theta$. Su signatura es
+\begin{equation}
+ \mathcal P:(W,M,q,\Theta)\longmapsto
+ \{(\Delta W,\Delta M,\Delta q,\Delta\Theta)\}_{\rm candidates}.
+\end{equation}
+Revisar la tarea exige un nuevo contrato. La evaluación anterior conserva su tarea original. Así se distingue un cambio de objetivo de una mejora en el objetivo previo.
+
+\textbf{Acceso cuántico endógeno.} En XIMIOX-Q/ASTRA-AGI la acción propuesta cambia los instrumentos y, con ellos, la distribución de observaciones futuras. El funcional de adquisición secuencial de la sección 5.4 evalúa ese cambio. La propuesta requiere autorización independiente.
+
+\note{\head{Función de la política.} El teorema D impide la separación por posprocesamiento adaptativo cuando todas las leyes condicionales admisibles de observación son idénticas. Un instrumento nuevo puede cambiar esa premisa. Su factibilidad y coste entran en la misma transacción que la capacidad propuesta.}
+
+\nextp{joint}{Teorema de realización conjunta}
+\sub{7.3\quad Un estado y un testigo admisible}
+Escribimos el estado integrado como
+\begin{equation}
+ \mathfrak X_t=(Q_t,G_t,S_t,M_t,\mathcal L_t,V_n,\Rec_n,\mathcal E_n,\mathcal G_t,
+ \mathcal V_t,\mathcal R_t,\mathcal C_t,E_t,\Pi_t,\Theta_t).
+\end{equation}
+Sus componentes son, en orden, acceso, arquitectura, expansión, memoria, registro, codificación, recuperación, errores, controles, verificadores, repertorio, certificados, evidencia, políticas y contrato. El vector diagnóstico es
+\begin{equation}
+ \mathcal O_t(\Psi)=
+ (\Delta_{T_t}(\Psi),\mathcal D_{A_t}(R_\Psi),D_{\Omega,t},
+ \varepsilon^\star_{Q,t},R_{n,k},D_{\beta,t},D_{{\rm viab},t}).
+\end{equation}
+Registra separación perdida, distancia a la imagen del conmutador, defectos de arquitectura, error de recuperación, residuo funcional, defectos de evidencia y pérdida de viabilidad. La quinta coordenada puede medir distancia a la clase de grado $k$ en una norma fijada. En la segunda, $A_t$ es el observable elegido.
+
+El testigo $w$ vincula adquisición, refinamiento, observable, generador, control lógico y físico, código, recuperación, gramática, verificador, repertorio, conversión y certificado. La selección de Pareto se restringe a $\bigcap_j\F_j$. Todos los predicados aplicables evalúan el mismo $w$. Su aplicabilidad se fija antes de evaluar.
+\begin{equation}
+\begin{aligned}
+ \Gamma_{\rm int}(w)={}&C_{\rm obs}\land C_{\rm rec}\land C_{\rm repr}\land C_{\rm reach}
+ \land C_{\rm pres}\land C_{\rm err}\land C_{\rm joint}\\
+ &{}\land C_{\rm LG}\land C_{\rm epist}\land C_{\rm viab}\land C_{\rm trace}
+ \land C_{\rm verify}\land C_{\rm anchor}\land C_{\rm auth}\land C_{\rm world}.
+\end{aligned}
+\end{equation}
+Las quince condiciones cubren observación, recuperación, representación, alcance, preservación, error, factibilidad conjunta, ensamblaje global, evidencia, viabilidad, procedencia, verificación, anclaje, autoridad y contraste externo.
+
+\begin{theorem}[Teorema 8 (realización conjunta bajo testigo común)]
+Fijemos una tarea $\Psi$, un código de dimensión finita $V$, un canal de ruido $\N$ que preserva la traza y el contrato de protección. Sea $w$ un testigo admisible que satisface $\Gamma_{\rm int}(w)=1$ y las hipótesis siguientes.
+\textbf{Observación.} Existe una proyección $p$ tal que $p\circ T^+=T$ y $E_{T^+}\subseteq E_\Psi$.
+
+\textbf{Realización física.} La respuesta $R_\Psi$ es hermítica de traza nula. Los controles admisibles incluyen el par $H^+,A^+$ construido en el teorema 6 y una elevación unitaria $\widetilde U V=VU$. El canal admite operadores de Kraus en el espacio de síndrome escalar del teorema 7 para este código.
+
+\textbf{Preservación y ganancia.} La misma transacción revalida el repertorio certificado previo y certifica una función externa a él. La promoción da las cuatro conclusiones
+\begin{equation}
+ \begin{aligned}
+ \Psi&=d\circ T^+,& \frac{i}{\hbar}[H^+,A^+]&=R_\Psi,\\
+ \Rec\circ\N\circ\Ad_{\widetilde U}\circ\Enc&=\Ad_U,&
+ \cert(\mathfrak X_t)&\subsetneq\cert(\mathfrak X_{t+1}).
+ \end{aligned}
+\end{equation}\end{theorem}
+\begin{proof} El teorema 1 define $d$ en las fibras refinadas y $p$ transporta los decodificadores previos. El teorema 6 da la identidad del conmutador. La elevación transporta $U$ a través del código y el teorema 7 da el canal lógico. La revalidación da inclusión y la función añadida la hace estricta. El testigo vincula las cuatro conclusiones a la misma transición. El teorema 3 preserva el estado ante un rechazo y extiende la garantía a cadenas finitas autorizadas.\end{proof}
+
+\nextp{worked}{Construcción completa de un testigo común}
+\sub{7.4\quad Recuperación del bit perdido}
+Volvamos a $X=\{0,1\}^2$, $T(a,b)=a+b$ sobre los enteros y $\Psi(a,b)=a$. Una sonda independiente de $a$ da $T^+(a,b)=(a+b,a)$. La segunda coordenada recupera $a$ y la resta recupera $b$. Con esta sonda el testigo es explícito.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+\head{Entrada}&\head{Original}&\head{Refinamiento}&\head{Bit objetivo}&\head{Estado de sonda}\\\midrule
+$00$&0&$(0,0)$&0&$\ket{+}$\\
+$01$&\textbf{1}&$(1,0)$&0&$\ket{+}$\\
+$10$&\textbf{1}&$(1,1)$&1&$\ket{-}$\\
+$11$&2&$(2,1)$&1&$\ket{-}$\\\bottomrule
+\end{tabular}
+\end{center}
+Cada tarea binaria constante en las tres fibras originales corresponde a una de $2^3=8$ elecciones. Las cuatro fibras unitarias admiten $2^4=16$. La composición con la primera proyección conserva cada decodificador previo.
+
+\sub{7.5\quad La distinción como observable}
+Preparemos $\ket{\pm}=(\ket0\pm\ket1)/\sqrt2$ según el bit adquirido. La diferencia de densidades es $X_1$, la matriz de intercambio. Medir $Z$ da igual distribución en ambos casos. En unidades $\hbar=1$ tomemos
+\begin{equation}
+ Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+ H=\tfrac12\begin{pmatrix}0&i\\-i&0\end{pmatrix},\qquad
+ i[H,Z]=\begin{pmatrix}0&1\\1&0\end{pmatrix}=X_1.
+\end{equation}
+La identidad $i[H,X_1]=-Z$ y la derivación dan
+\[
+ e^{itH}Ze^{-itH}=Z\cos t+X_1\sin t .
+\]
+En $t=\pi/2$, el observable es $X_1$ y devuelve con certeza autovalores opuestos. La preparación requiere acceso al nuevo bit, que la suma por sí sola mantiene oculto.
+
+\sub{7.6\quad Acción lógica y recuperación}
+Con acceso a la entrada original, tomemos $U\ket{a,b,y}=\ket{a,b,y\oplus a}$. Una puerta de Hadamard lleva los dos estados de sonda a los estados correspondientes de la base computacional. La inversión controlada es su propia inversa. En el modelo de síndromes, $W_p\ket{\psi}=\ket p\otimes\ket{\psi}$ con $\|p\|=1$. La traza parcial sobre el primer registro recupera el estado lógico tras el control incluso si está entrelazado con una referencia.
+
+La sonda, la lectura refinada, $H,Z$, el control y la traza parcial definen una realización matemática común. El apéndice C verifica ambos tamaños de repertorio, las ocho entradas reversibles y las dos entradas fuera de la diagonal del conmutador. El protocolo de despliegue evalúa autorización y validez externa mediante $C_{\rm auth}$ y $C_{\rm world}$ para esa misma realización.
+
+
+\start{8}{}{Verificación computacional}
+El barrido transaccional evalúa una regla de decisión en un dominio discreto completo. Las pruebas cuánticas miden identidades matriciales y recuperación sobre canales concretos. La tabla 4 distingue las campañas de investigación y los programas de referencia de los apéndices A--C.
+\tablecap{4}{Resultados consolidados. Las cifras de campaña proceden del registro experimental de 2026 [2]. Cada letra señala el cálculo del programa adjunto.}
+\begingroup\small\renewcommand{\arraystretch}{1.25}
+\par\noindent\begin{tabularx}{\linewidth}{@{}L{35mm}L{32mm}Y@{}}
+\toprule \head{Estudio}&\head{Resultado}&\head{Unidad evaluada}\\\midrule
+ASI-FIN&\key{643.281}&Casos finitos en cinco clases, campaña del 25 de octubre.\\
+Integración cuántica&\key{382.616}&Controles exactos en la campaña del 17 de diciembre.\\
+Interacciones cuánticas&\key{6.373.376}&Evaluaciones de fase en la campaña ampliada.\\\midrule
+Regla transaccional&\key{1.594.323}&Vectores de trece puertas, barrido exhaustivo, A1.\\
+Recibos inválidos&\key{50/50 rechazados}&Cinco tipos de defecto en diez recibos de base, A1.\\
+Conmutador&\key{$\le 1.12\times10^{-16}$}&Error máximo por entrada entre el control espectral y el de hermiticidad, B2.\\
+Recuperación coherente&\key{1.036/1.036}&Cuatro unidades matriciales por cada uno de los 259 canales, C.\\
+\bottomrule
+\end{tabularx}\endgroup
+\sub{8.1\quad Campañas experimentales completas}
+La campaña finita comprende 32.768 reparaciones, 12.288 búsquedas, 65.536 estimadores, 531.441 configuraciones y 1.248 transiciones. Suman 643.281. El número de configuraciones ternarias es $3^{12}$. La regla de adopción tiene trece puertas.
+
+La campaña cuántica comprende $809+381\,807=382\,616$ controles exactos. El puente integrado reúne 15 obligaciones y seis síntesis numéricas. El estudio de interacciones registra 33.792 reconstrucciones, 6.373.376 evaluaciones de fase y 319.888 pares. Los recuentos se mantienen separados por unidad. El ensayo de diferencias mixtas B2 evalúa una familia específica de tres coordenadas.
+
+\sub{8.2\quad Barrido de decisiones y recibos}
+Hay $2^{13}$ vectores sin fallos. Uno es unánimemente favorable. Quedan $2^{13}-1=8\,191$ esperas y $3^{13}-2^{13}=1\,586\,131$ reversiones. El programa compara las ramas ordenadas con un oráculo del mínimo en cada vector. Acepta los diez recibos válidos. En cada uno elimina una puerta, inserta un nivel inválido, cambia el estado previo, altera el verificador o corrompe la decisión, por separado. Rechaza cada mutación.
+
+El registro del 23 de diciembre contiene otro lote de 50 rechazos. La tabla 4 corresponde al lote sintético especificado el 24 de diciembre.
+
+\nextp{checks}{Protocolo de reproducción e interpretación}
+\tablecap{5}{Controles del verificador unificado. Cada apéndice se ejecuta con Python 3.12.16 y su biblioteca estándar. La inversión numérica usa coma flotante.}
+\begingroup\small\renewcommand{\arraystretch}{1.21}
+\par\noindent\begin{tabularx}{\linewidth}{@{}L{10mm}YL{42mm}@{}}
+\toprule \head{ID}&\head{Criterio}&\head{Resultado observado}\\\midrule
+A1&Promociones, esperas y reversiones frente al oráculo independiente&1, 8.191, 1.586.131\\
+A1&Recibos válidos aceptados e inválidos rechazados&10/10 y 50/50\\
+A2&Factorización frente a conflictos por pares en 256 tareas y ocho conjuntos de sondas&2.048/2.048\\
+A2&Suficiencia de dos sondas y selección con cuatro presupuestos&256 y 1.024\\
+A2&Leyes de cuatro pasos con y sin filtración&16 historias\\
+A2&Versión y prefijo, cuatro versiones, cuatro bases y tres puertas ternarias&432/432\\
+B1&Cierre por máscaras y enumeración de monotonía&20 frente a 20\\
+B1&Tamaño ampliado, incremento y evaluaciones de forma normal disyuntiva&256, 236 y 2.048\\
+B1&Raíz anclada, ciclo, premisa ausente y hoja sin autoridad&4/4\\
+B2&Doce controles binarios, doce ternarios y quince binarios&4.096, 531.441 y 32.768\\
+B2&Diferencias mixtas sobre dos entradas de tres bits&65.536/65.536\\
+B2&Inversión del conmutador en dimensiones 2 a 8&$1.1102230246251565$\newline $\times\,10^{-16}$\\
+B2&Involuciones sobre la base computacional&2.097.152\\
+C&Canales de síndrome sobre las cuatro unidades matriciales&1.036/1.036\\
+C&Inversión lógica ajena a la familia corregible&Detectada\\
+C&Tareas iniciales y refinadas&8 y 16\\
+\bottomrule
+\end{tabularx}\endgroup
+
+\sub{8.3\quad Reproducción de los cálculos finitos}
+{\small \noindent\texttt{python3 verify\_supratransformer\_quantum\_superintelligence.py}}
+
+El programa aísla los cinco listados de A--C en funciones, captura sus salidas y contrasta los resultados discretos con los recuentos indicados. La prueba D de la sección 9 añade la optimización y el ciclo transaccional. Cada bloque y el conjunto reciben un dictamen. Las opciones \texttt{-json} y \texttt{--json} emiten versión de Python, huella del programa, resultados, residuo medido y tabla experimental. Las aserciones deben estar activas. Al superar todos los controles, la última línea indica \texttt{ALL PASS}.
+
+La prueba espectral toma el máximo del residuo por entrada del conmutador y el error de hermiticidad. El criterio exige un valor estrictamente inferior a $10^{-12}$. La tabla 4 da una cota superior redondeada del valor observado. El informe consigna ambas comparaciones. La prueba de recuperación evalúa cuatro unidades matriciales por canal, incluidas las dos coherencias fuera de la diagonal. Su envolvente determina el canal lógico por linealidad.
+
+
+\nextp{interpretation}{Demostración, cálculo y contraste externo}
+\sub{8.4\quad Alcance de las demostraciones}
+El teorema de obstrucción cuantifica sobre todos los decodificadores de una observación fija. Un par con igual lectura y objetivos distintos impide la decodificación exacta. Todo refinamiento eficaz ha de separar cada par conflictivo. El teorema del compilador asegura otra propiedad. La inducción estructural sobre la gramática anterior preserva cada término puro cubierto por la inclusión.
+
+El argumento cuántico también emplea un cuantificador universal. Bajo la condición escalar del síndrome, la recuperación vale en todo el espacio de operadores lógicos. La linealidad extiende la verificación en una base a todos los operadores. El código, la elevación del control y el espacio de errores corresponden a la misma realización durante toda la prueba.
+
+\sub{8.5\quad Controles experimentales independientes}
+El barrido compara las ramas explícitas con una regla independiente del mínimo sobre el producto ternario completo. La prueba booleana compara cierre por operadores y enumeración directa de la monotonía con igual orden lexicográfico. La síntesis finita contrasta un diccionario de valores observados con la búsqueda exhaustiva de pares conflictivos.
+
+En un experimento de sensibilidad [2], los 18 casos prerregistrados detectaron un verificador que devolvía una constante. El verificador corregido superó esos 18 casos y dos controles positivos. De siete pruebas anteriores, seis pasaron. La séptima esperaba persistencia sin autorización y reveló una diferencia en la regla de aceptación. Una campaña posterior registró 1.130 ensayos y cero infracciones observadas.
+
+\sub{8.6\quad Protocolo para contrastar una nueva realización}
+\textbf{Observación y lenguaje.} Fijar tarea, entradas de evaluación, presupuesto de acceso y capacidades protegidas antes de elegir una reparación. Variar el acceso al primer bit conservando la clase de decodificadores. Después, variar la gramática manteniendo fijas las lecturas. Medir los pares sin resolver en el primer contraste y las funciones alcanzables en el segundo. Probar aparte el verificador con evidencias que exijan decisiones distintas.
+
+\textbf{Control cuántico.} Especificar de antemano observables, generadores, código, familia de ruido y tolerancias. Contrastar el objetivo con la imagen del conmutador y evaluar el canal lógico recuperado sobre una base completa de operadores. Incluir una inversión lógica como control negativo. Registrar residuos, cotas admisibles e identidad del testigo en cada etapa.
+
+\sub{8.7\quad Síntesis}
+Un par conflictivo identifica una distinción que adquirir. Extender la gramática determina qué funciones de la nueva lectura se hacen expresables. Con un contrato de protección fijo, una transacción anclada conserva el repertorio y certifica la ganancia. En la construcción cuántica el testigo común vincula esa ganancia al control reversible y su recuperación coherente en el espacio de errores fijado.
+
+\clearpage\linespread{1.015}\selectfont
+\start{9}{EXPERIMENTO}{Atención con y sin una sonda separadora}
+\sub{9.1\quad Pregunta experimental}
+La prueba D compara la regla de atención por producto escalar escalado de Vaswani et al.\ [1] con el ciclo de ampliación observacional de SupraTransformer. La unidad experimental es una cabeza de atención entrenada. La magnitud estimada es la fracción de aciertos sobre el dominio finito completo con ponderación uniforme. La misma población sirve para el ajuste y la evaluación exhaustiva. El diseño mide realizabilidad.
+
+\begin{definition}[Techo de exactitud de una observación]
+Sea $n_{zc}$ el número de entradas con lectura $z$ y etiqueta $c$. La máxima exactitud entre las funciones deterministas de esa lectura es
+\[
+ A^\star(T)=\frac{1}{|X|}\sum_{z\in T(X)}\max_c n_{zc}.
+\]
+\end{definition}
+\begin{proof}
+El decodificador elige una etiqueta por fibra. Sus aciertos en ella quedan acotados por la mayor frecuencia de clase. Elegir una clase mayoritaria en cada fibra alcanza la suma. Una regla aleatoria produce una combinación convexa de esas frecuencias.
+\end{proof}
+\sub{9.2\quad Operaciones no conmutativas}
+Para $X=\{0,1\}^3$, sean $s$ el bit inicial y $u,v$ los selectores de operación. Definimos $f_0(s)=1-s$ y $f_1(s)=0$. Con $\mathbf 1$ para la indicadora,
+\[
+ \Psi(s,u,v)=f_v(f_u(s)),\qquad
+ T=(s,\mathbf 1_{u+v=0},\mathbf 1_{u+v=1}),\qquad T^+=(T,u).
+\]
+Invertir las dos operaciones distintas cambia la respuesta de $0$ a $1$ con $s$ fijo. Cuatro fibras unitarias y dos pares equilibrados dan $A^\star=6/8$. El bit adicional $u$ y el recuento determinan $v$. Las tareas protegidas devuelven $s$ y $u\oplus v$.
+\sub{9.3\quad Paridad de cuarto orden}
+Para $X=\{0,1\}^4$, tomamos $\Psi=\bigoplus_{j=1}^4x_j$, $T=(x_1,x_2,x_3)$ y $T^+=(T,x_4)$. Cada fibra contiene dos etiquetas opuestas, luego $A^\star=8/16$. Las funciones protegidas son $x_1$ y $x_1\oplus x_2\oplus x_3$. La diferencia mixta de la sección 5.8 mide expresividad. Aquí la cota procede directamente de ocultar una coordenada.
+
+\nextp{training}{Optimización y expansión certificada}
+\sub{9.4\quad Bloque de atención controlado}
+Completamos la lectura de tres bits con un cero a la derecha. Interpretamos los cuatro bits como un entero $i$, con el más significativo primero. En ambas condiciones la entrada contiene dos filas de la base canónica de $\R^{17}$, $e_i$ y la referencia común $e_{16}$. En notación de filas, $Q,K,V\in\R^{17\times4}$ y $O\in\R^{4\times1}$. La primera salida de la cabeza es el logit escalar
+\[
+ a_i=\sigma\!\left(Q_i(K_i-K_{16})^\top/\sqrt{4}\right),\quad
+ z_i=(a_iV_i+(1-a_i)V_{16})O,\qquad \widehat y_i=\mathbf1_{z_i\ge0}.
+\]
+Aquí $\sigma(t)=(1+e^{-t})^{-1}$. Restar el segundo puntaje antes de normalizar las exponenciales da exactamente $a_i$. Ambos modelos parten de los mismos 208 parámetros escalares. El índice depende exclusivamente de la lectura.
+\[
+ \ell=\frac1N\sum_j \{\log(1+\exp z_{i_j})-y_j z_{i_j}\},
+ \qquad \frac{\partial\ell_j}{\partial z_{i_j}}=\frac{\sigma(z_{i_j})-y_j}{N}.
+\]
+Aplanamos por filas $Q,K,V,O$ en ese orden. Para el índice $k$ contado desde cero inicializamos $w_k=0.23\sin(1.7(k+1))$. Aplicamos 400 actualizaciones Adam sobre el lote completo con momentos iniciales nulos, corrección de sesgo, tasa $0.04$, decaimientos $(0.9,0.999)$ y $\epsilon=10^{-8}$. Al inicio contrastamos cada componente analítica del gradiente con diferencias centrales de paso $10^{-5}$ y tolerancia $10^{-8}$. Ajustamos cada tarea y condición de acceso por separado.
+\sub{9.5\quad El conflicto observado determina la reparación}
+El motor de obstrucciones enumera pares conflictivos no ordenados. La invención representacional certificada recorre subconjuntos de coordenadas originales por cardinalidad creciente y orden lexicográfico hasta cubrir todos los conflictos. En composición las candidatas son $u,v$. En paridad las tres primeras sondas individuales conservan los ocho conflictos y la cuarta los resuelve. El programa selecciona en cada tarea una reparación mínima de un bit.
+
+El compilador amplía el vocabulario de observación $L\hookrightarrow L^+$ con esa coordenada. Cada clave positiva distinta produce un minitérmino completo. Su disyunción realiza la tarea. Los programas previos leen los tres primeros bits por proyección. Un oráculo independiente utiliza $\mathbf1_{v=0}\mathbf1_{(u=1)\lor(s=1)}$ para composición y disyunción exclusiva iterada para paridad.
+
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\begin{scope}[xshift=0.0cm]
+\node[font=\small\bfseries] at (3.12,3.54) {Composición};
+\draw (0,3.18) -- (0,0) -- (6.4,0);
+\draw (0,0.0) -- (-.08,0.0) node[left] {$0.0$};
+\draw (0,0.8500000000000001) -- (-.08,0.8500000000000001) node[left] {$0.2$};
+\draw (0,1.7000000000000002) -- (-.08,1.7000000000000002) node[left] {$0.4$};
+\draw (0,2.55) -- (-.08,2.55) node[left] {$0.6$};
+\draw (0.25,0) -- (0.25,-.07) node[below] {0};
+\draw (1.73,0) -- (1.73,-.07) node[below] {25};
+\draw (3.21,0) -- (3.21,-.07) node[below] {100};
+\draw (4.6899999999999995,0) -- (4.6899999999999995,-.07) node[below] {200};
+\draw (6.17,0) -- (6.17,-.07) node[below] {400};
+\draw[solid,line width=.65pt] (0.25000,2.98592716) -- (1.73000,1.69271047) -- (3.21000,1.47330875) -- (4.69000,1.47316579) -- (6.17000,1.47304962);
+\fill (0.2500,2.98592716) circle (.054);
+\fill (1.7300,1.69271047) circle (.054);
+\fill (3.2100,1.47330875) circle (.054);
+\fill (4.6900,1.47316579) circle (.054);
+\fill (6.1700,1.47304962) circle (.054);
+\draw[dashed,line width=.65pt] (0.25000,2.98034707) -- (1.73000,0.19939594) -- (3.21000,0.00058987) -- (4.69000,0.00042942) -- (6.17000,0.00023521);
+\draw (0.1680,2.89834707) rectangle (0.3320,3.06234707);
+\draw (1.6480,0.11739594) rectangle (1.8120,0.28139594);
+\draw (3.1280,-0.08141013) rectangle (3.2920,0.08258987);
+\draw (4.6080,-0.08157058) rectangle (4.7720,0.08242942);
+\draw (6.0880,-0.08176479) rectangle (6.2520,0.08223521);
+\end{scope}
+\begin{scope}[xshift=7.7cm]
+\node[font=\small\bfseries] at (3.12,3.54) {Paridad de cuarto orden};
+\draw (0,3.18) -- (0,0) -- (6.4,0);
+\draw (0,0.0) -- (-.08,0.0) node[left] {$0.0$};
+\draw (0,0.8500000000000001) -- (-.08,0.8500000000000001) node[left] {$0.2$};
+\draw (0,1.7000000000000002) -- (-.08,1.7000000000000002) node[left] {$0.4$};
+\draw (0,2.55) -- (-.08,2.55) node[left] {$0.6$};
+\draw (0.25,0) -- (0.25,-.07) node[below] {0};
+\draw (1.73,0) -- (1.73,-.07) node[below] {25};
+\draw (3.21,0) -- (3.21,-.07) node[below] {100};
+\draw (4.6899999999999995,0) -- (4.6899999999999995,-.07) node[below] {200};
+\draw (6.17,0) -- (6.17,-.07) node[below] {400};
+\draw[solid,line width=.65pt] (0.25000,2.94768743) -- (1.73000,2.94588111) -- (3.21000,2.94587552) -- (4.69000,2.94587552) -- (6.17000,2.94587552);
+\fill (0.2500,2.94768743) circle (.054);
+\fill (1.7300,2.94588111) circle (.054);
+\fill (3.2100,2.94587552) circle (.054);
+\fill (4.6900,2.94587552) circle (.054);
+\fill (6.1700,2.94587552) circle (.054);
+\draw[dashed,line width=.65pt] (0.25000,2.94899063) -- (1.73000,0.13738367) -- (3.21000,0.00068048) -- (4.69000,0.00046929) -- (6.17000,0.00024181);
+\draw (0.1680,2.86699063) rectangle (0.3320,3.03099063);
+\draw (1.6480,0.05538367) rectangle (1.8120,0.21938367);
+\draw (3.1280,-0.08131952) rectangle (3.2920,0.08268048);
+\draw (4.6080,-0.08153071) rectangle (4.7720,0.08246929);
+\draw (6.0880,-0.08175819) rectangle (6.2520,0.08224181);
+\end{scope}
+\end{tikzpicture}\end{center}
+\figcap{5}{Entropía cruzada media en nats en cinco puntos del ajuste. Los círculos llenos representan $T$ y los cuadrados vacíos $T^+$. El eje horizontal indica la actualización. Las marcas iniciales casi coinciden. Las líneas unen los puntos medidos.}
+\nextp{finiteFit}{Resultados del ensayo con acceso equiparado}
+\sub{9.6\quad Exactitud y conservación de funciones}
+\tablecap{6}{Prueba D. Aciertos sobre la población. La última columna cuenta las salidas modificadas en dos tareas protegidas. Los dos ajustes de atención usan igual optimizador e inicialización.}
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Tarea & Techo $T$ & Atención $T$ & Atención $T^+$ & SupraTransformer $T^+$ & Cambios\\\midrule
+Composición & 6/8 & 6/8 & 8/8 & 8/8 & 0/16\\
+Paridad & 8/16 & 8/16 & 16/16 & 16/16 & 0/32\\
+\bottomrule
+\end{tabular}\end{center}
+\tablecap{7}{Entropía cruzada media en nats. Las tres primeras mediciones emplean la observación inicial y la última, la refinada.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Tarea & $T$, paso 0 & $T$, paso 100 & $T$, paso 400 & $T^+$, paso 400\\\midrule
+Composición & 0.70257110 & 0.34666088 & 0.34659991 & 0.00005534\\
+Paridad & 0.69357351 & 0.69314718 & 0.69314718 & 0.00005690\\
+\bottomrule
+\end{tabular}\end{center}
+En las actualizaciones 100, 200 y 400 la cabeza original alcanza el techo de exactitud del $75\%$ en composición y del $50\%$ en paridad. En las fibras equilibradas, las dos etiquetas opuestas fuerzan una entropía cruzada media mínima de $\log 2$. En las unitarias el ínfimo es cero. Los ínfimos previstos son, respectivamente, $(\log 2)/2$ y $\log 2$. Las pérdidas ajustadas se aproximan a esos valores.
+
+\sub{9.7\quad Transacción y memoria}
+Las trece puertas de la tabla 2 evalúan una sola propuesta. Comprueban tipos binarios, sintaxis, separación de fibras, recursos, coincidencia con el oráculo, lecturas comunes, recompilación independiente, igualdad de conjuntos de verdad, resistencia a inversión y duplicación de filas, preservación del código, autorización local, reproducción exacta y un grafo de confianza anclado en la especificación inicial. La robustez cubre esas dos transformaciones y la autorización rige el experimento finito aislado.
+
+En cada tarea, la autorización pendiente genera \texttt{HOLD}. La denegación, un anclaje falso, una versión obsoleta, la pérdida de un término o el daño a una función previa generan \texttt{ROLLBACK}. Las propuestas válidas dan \texttt{COMMIT}. La memoria persistente registra puertas, sonda, versión y huellas. Recargar el estado serializado da $24/24$ aciertos y $0/48$ cambios protegidos, una regresión del $0\%$.
+\sub{9.8\quad Interpretación}
+Con $T^+$, tanto la cabeza ajustada como el programa compilado alcanzan el $100\%$. El control identifica el acceso a la coordenada separadora como causa de la ganancia. SupraTransformer además identifica la coordenada, compila la nueva función y verifica la preservación. El resultado mide exactitud en las entradas enumeradas. La transferencia a entradas inéditas constituye otro problema de predicción.
+\clearpage
+\pdfbookmark[0]{Interfaces de diagnóstico y control cuántico}{entry747}\section*{Interfaces de diagnóstico y control cuántico}
+Un conflicto observado orienta la reparación. Los instrumentos admisibles determinan su realización y el mapa de recuperación determina las operaciones lógicas que sobreviven al ruido.
+\newcommand{\rowx}[3]{#1&\key{#2}&#3\\[3.1pt]}
+\begingroup\small\renewcommand{\arraystretch}{1.13}
+\par\noindent\begin{tabularx}{\linewidth}{@{}L{7mm}L{43mm}Y@{}}
+\toprule \head{ID}&\head{Interfaz}&\head{Entrada, operación y salida}\\\midrule
+\rowx{01}{NEXOMA-AC}{Dados un canal $T$ y una señal $y$, minimizar $\|Tx-y\|^2+\lambda R(x)$ y verificar la función recuperada.}
+\rowx{02}{ANAGNORISIS}{A partir del estado y las acciones, maximizar la ganancia esperada admisible y devolver una política.}
+\rowx{03}{SYNECHEIA}{Calcular $\inf_r\max_j(e_j(r)-e_j^\star)$ para evaluar la compatibilidad simultánea de las pérdidas.}
+\rowx{04}{ANAGNORISIS--\newline LIMINIS}{Separar cada par conflictivo mediante alguna sonda y minimizar el coste de cobertura.}
+\rowx{05}{CRAS}{Evaluar trece puertas para adoptar, aplazar o revertir la transición bajo contrato.}
+\rowx{06}{TRACE/CRAS-8}{Procesar propuestas y pruebas en 26 fases, recalcular desde el estado previo y supervisar el resultado.}
+\rowx{07}{POMA}{Revisar conocimiento y añadir evidencia al historial de procedencia en cada evento.}
+\rowx{08}{SupraTransformer}{Ampliar $L$ en $(A,L,V,K,W)$, proteger capacidades previas y certificar la ganancia.}
+\rowx{09}{$\Omega\Gamma$-SPECTRA}{Calcular $E_T\setminus E_\Psi$ y los recursos necesarios para reparar cada conflicto.}
+\rowx{10}{UMK}{Verificar cubierta, coincidencia en solapamientos, pegado y validez global de las secciones.}
+\rowx{11}{POMA-Q}{Conservar instrumento, resultado, incertidumbre y supuestos de cada actualización cuántica.}
+\rowx{12}{LIMINIS-Q}{Intersecar las diferencias relevantes con $\mathcal V^\perp$ para detectar pares invisibles.}
+\rowx{13}{ANAGNORISIS-Q}{Usar instrumento y estado para calcular $p_y$ y el estado condicional del acceso futuro.}
+\rowx{14}{EXTREMAL-$\varphi$}{Aplicar inversión en subconjuntos para evaluar $\Delta_S f$ y detectar profundidad de interacción.}
+\rowx{15}{QOGE y 06B}{Invertir el conmutador para un operador objetivo o aislar una interacción bilineal tabulada.}
+\rowx{16}{TOOMSAPP-$\Omega$/Q}{Filtrar $G_Q$ por factibilidad física y obtener transformaciones no dominadas.}
+\rowx{17}{SYNECHEIA-Q}{Componer codificación, ruido y recuperación. Verificar la identidad lógica sobre el código.}
+\rowx{18}{UMK-Q}{Hallar un canal global con las restricciones locales y el contrato global.}
+\rowx{19}{FUSIÓN-Q}{Devolver una realización común en $\bigcap_j\F_j$ si la intersección es no vacía.}
+\rowx{20}{ASI-FIN y RMF-101}{Revalidar la promoción y comprobar la inclusión estricta de las capacidades certificadas.}
+\rowx{21}{ORTHOTELOS}{Delimitar la afirmación según la evidencia y la autoridad vigentes.}
+\rowx{22}{Superinteligencia\newline artificial cuántica}{Evaluar quince condiciones conjuntas para autorizar la promoción o conservar el estado.}
+\bottomrule
+\end{tabularx}\endgroup
+
+\nextp{operations}{Interfaces relacionadas y modelos operacionales}
+\sub{Otras interfaces científicas}
+La reconstrucción da una propuesta. La validación compara su función con la original en el dominio especificado. Esta distinción determina la evidencia exigida por cada operación.
+\par\begingroup\small\renewcommand{\arraystretch}{1.09}
+\par\noindent\begin{tabularx}{\linewidth}{@{}L{7mm}L{43mm}Y@{}}
+\toprule\head{ID}&\head{Interfaz}&\head{Objeto y función}\\\midrule
+\rowx{23}{PHYSIS}{Restringir la dinámica clásica a una región $R$ y comparar soporte, topología y métricas alcanzables.}
+\rowx{24}{PHYSIS-Q}{Rama cuántica de la generación con restricciones.}
+\rowx{25}{COMPLEXUS}{Determinar si el protocolo E0--E8 autoriza la transición de conocimiento.}
+\rowx{26}{NEXOMA-AC}{Contrastar la identidad funcional del original y la reconstrucción de la fila 01.}
+\rowx{27}{NEXOMA-AC v2.1}{PACT y ORBIÓN identifican dos interfaces del marco posterior de reconstrucción.}
+\rowx{28}{LIMINIS-M3}{Comparar entradas con datos de Gram iguales mediante respuestas de orden superior. La serie contiene catorce teoremas.}
+\rowx{29}{LIMINIS-M4.1}{Siete resultados sobre celdas de grafos, volumen, colas, perfiles, tricotomía, correcciones y tasas.}
+\rowx{30}{SYNECHEIA-Q}{Verificar si las recuperaciones individuales de las filas 03 y 17 admiten un canal común.}
+\rowx{31}{OCEA-J}{Dadas creencia y acceso, optimizar el retorno esperado descontado bajo seguridad y reversibilidad.}
+\rowx{32}{UMT}{El teorema maestro unificado identifica el marco de transferencia de objetos protegidos.}
+\rowx{33}{MOTOR/PCAP-01}{Seleccionar el primer defecto decisivo y su prueba. Estos trece contrastes diagnostican y se distinguen de las puertas de adopción.}
+\bottomrule
+\end{tabularx}\endgroup
+\sub{Ocho modelos operacionales}
+Las ocho operaciones de TOOMSAPP-SI, de TA-M01 a TA-M08, corresponden en orden a TRACE-M01 hasta TRACE-M08.
+\par\begingroup\small\renewcommand{\arraystretch}{1.09}
+\par\noindent\begin{tabularx}{\linewidth}{@{}L{7mm}L{34mm}Y@{}}
+\toprule\head{ID}&\head{Modelo}&\head{Operación}\\\midrule
+\rowx{34}{OBSTRUCT}{Devolver un par de igual observación y objetivos distintos.}
+\rowx{35}{REPAIR}{Minimizar $c(w)$ entre reparaciones realizables o precisar el alcance de la inviabilidad.}
+\rowx{36}{VERIFY}{Aplicar $V_t(w,\pi)$ y verificar que se distinguen los casos necesarios.}
+\rowx{37}{GLUE}{Encontrar una extensión común que reproduzca todas las secciones por restricción.}
+\rowx{38}{EXPAND}{Comparar cierres al añadir un símbolo y devolver la diferencia semántica.}
+\rowx{39}{ANCHOR}{Iterar el cierre por premisas justificadas y devolver los vértices respaldados.}
+\rowx{40}{DYN}{Propagar $s_{t+1}=F_t(s_t,a_t)$ y comprobar la invariancia a lo largo de la trayectoria.}
+\rowx{41}{WORLD}{Contrastar la predicción con observaciones externas bajo una regla fija. La evidencia pendiente mantiene abierta la evaluación.}
+\bottomrule
+\end{tabularx}\endgroup
+
+\nextp{models}{Modelos matemáticos y genealogía científica}
+\sub{Ocho modelos matemáticos}
+Los modelos TRACE-N1 a TRACE-N8 aportan criterios para la secuencia operativa. Un conflicto inicia un problema de cobertura. El análisis de alcanzabilidad descarta propuestas sin construcción admisible y el verificador evalúa la evidencia resultante.
+\begingroup\small
+\par\noindent\begin{tabularx}{\linewidth}{@{}L{7mm}L{54mm}Y@{}}
+\toprule\head{ID}&\head{Modelo}&\head{Evaluación finita}\\\midrule
+\rowx{42}{LIMINIS-FIBER}{Construir $T^{-1}(\{z\})$ y verificar la constancia de la tarea.}
+\rowx{43}{EXTREMAL-$\Phi$}{Buscar una respuesta separadora fuera de la clase aproximante y acotar su interacción.}
+\rowx{44}{MÖBIUS-DEPTH}{Hallar el mayor $|S|$ con $\Delta_S f\ne0$ en la tabla multilineal.}
+\rowx{45}{FOCAL-THRESHOLD}{Para multiplicidad $m$ y umbral $k$, medir $|\{x:m(x)\ge k\}|$.}
+\rowx{46}{SYNECHEIA-GAP}{Minimizar el peor exceso de error respecto de los óptimos individuales.}
+\rowx{47}{ANAGNORISIS-CONFLICT}{Construir incidencias entre pares incompatibles y acciones que los distinguen.}
+\rowx{48}{ANAGNORISIS-OPT64}{Hallar una cobertura de coste mínimo entre las sondas admisibles.}
+\rowx{49}{CRAS-REACH}{Enumerar estados alcanzables dentro del presupuesto y compararlos con el objetivo.}
+\bottomrule
+\end{tabularx}\endgroup
+
+\sub{Evolución de la pregunta}
+Cristóbal Adolfo Cortés-Monroy Vicencio sitúa en Proyecto Quimera, en 2023, la pregunta sobre las distinciones que un sistema debe conservar. Los trabajos del 14 y 28 de febrero y del 21 de abril de 2025 desarrollaron sus antecedentes observacionales y cuánticos. En 2026 la pregunta condujo a una arquitectura capaz de cambiar su interfaz de observación.
+
+\begingroup\small
+\par\noindent\begin{tabularx}{\linewidth}{@{}L{32mm}Y@{}}
+\toprule\head{2026}&\head{Desarrollo}\\\midrule
+29 abr.--6 may.&Expansión recursiva y primera exploración del cambio de interfaz del Transformer.\\
+11--28 jul.&Transporte funcional, continuidad cuántica y adquisición controlada de observaciones.\\
+5--15 ago.&Compatibilidad, cobertura de conflictos y realizabilidad reflexiva.\\
+20--31 ago.&Protocolos de transformación el 20, expansión del lenguaje el 21 y 22, memoria persistente el 23 y 24, arquitectura SupraTransformer el 26 y núcleo de integración matemática al final del mes.\\
+12--27 sept.&Fundamentos, memoria cuántica y los ocho resultados de expansión representacional.\\
+17--31 oct.&Avance, recuperación y coordinación como acciones cognitivas el 17, cinco resultados del modelo finito el 25 y expansión booleana al cierre del mes.\\
+4--5 nov.&Pesos virtuales, estabilidad global de la observación y evidencia tipada.\\
+17--24 dic.&Control integrado, recuperación certificada y formulación conjunta.\\\bottomrule
+\end{tabularx}\endgroup
+
+
+\clearpage
+\pdfbookmark[0]{Referencias y materiales de investigación}{entry849}\section*{Referencias y materiales de investigación}
+\sub{Referencias}
+\hangindent=20pt\hangafter=1
+[1]\enspace A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, \L{}. Kaiser and I. Polosukhin. \emph{Attention Is All You Need}. Advances in Neural Information Processing Systems 30, 2017. \href{https://arxiv.org/abs/1706.03762}{arXiv:1706.03762}.
+
+\hangindent=20pt\hangafter=1
+[2]\enspace C. A. Cortés-Monroy Vicencio. \emph{SupraTransformer y superinteligencia artificial cuántica. Observación, expansión de lenguajes y recuperación bajo un testigo común}. XIMIOX LAB, Málaga, 24 de diciembre de 2026. Manuscrito científico en español, 38 páginas. La parte I, secciones 6--10, y la parte II, secciones 8--11 y 17, desarrollan experimentos finitos, campañas de investigación y testigo común.
+
+\hangindent=20pt\hangafter=1
+[3]\enspace C. A. Cortés-Monroy Vicencio. \emph{SupraTransformer. Arquitectura fundacional}. XIMIOX LAB, 2026. La edición integrada [2], pp. 16--17, contiene los programas transaccional y booleano.
+
+\hangindent=20pt\hangafter=1
+[4]\enspace C. A. Cortés-Monroy Vicencio. \emph{Superinteligencia artificial cuántica y taxonomía de la inteligencia artificial general}. XIMIOX LAB, 2026. Los programas de síntesis finita, control y recuperación aparecen en [2], pp. 35--37.
+
+\sub{Registros de investigación relacionados}
+Registros previos en Zenodo \href{https://doi.org/10.5281/zenodo.15342591}{10.5281/zenodo.15342591} y \href{https://doi.org/10.5281/zenodo.15557004}{10.5281/zenodo.15557004}.
+
+\sub{Disponibilidad de código y datos}
+El programa genera los dominios finitos localmente a partir de las definiciones con la biblioteca estándar de Python. El informe legible por máquina recoge las salidas. Cada función aísla un listado. El apéndice D desarrolla el nuevo contraste experimental de la sección 9.
+\begin{center}\small
+\par\noindent\begin{tabularx}{\linewidth}{@{}L{18mm}YL{36mm}@{}}
+\toprule\head{Listado}&\head{Cálculo}&\head{Fuente en [2]}\\\midrule
+A1&Decisiones y alteración de recibos&Parte I, A\\
+A2&Factorización, búsqueda, leyes de historial e invariantes&Parte II, A\\
+B1&Funciones booleanas y anclaje de confianza&Parte I, B\\
+B2&Productos de puertas, interacciones, inversión y controles reversibles&Parte II, B\\
+C&Recuperación lógica y testigo conjunto&Parte II, C\\\bottomrule
+\end{tabularx}\end{center}
+\sub{Autoría y acceso}
+Cristóbal Adolfo Cortés-Monroy Vicencio, director científico, XIMIOX LAB, Málaga, España. ORCID \href{https://orcid.org/0009-0008-8003-1398}{0009-0008-8003-1398}. Artículo público bajo licencia \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Atribución 4.0 Internacional}.
+\clearpage\linespread{1}\selectfont
+\clearpage
+\pdfbookmark[0]{A1. Decisiones y recibos transaccionales}{entry881}\section*{A1. Decisiones y recibos transaccionales}
+Tres valores ordenados definen la decisión. Cada una de las cinco mutaciones se aplica por separado a cada uno de los diez recibos válidos.
+\begin{lstlisting}
+from itertools import product
+from collections import Counter
+P,U,F = 1,0,-1
+def decide(g):
+    if F in g: return 'ROLLBACK'
+    if U in g: return 'HOLD'
+    return 'COMMIT'
+
+def oracle(g):
+    return {-1:'ROLLBACK', 0:'HOLD', 1:'COMMIT'}[min(g)]
+
+def sweep(n):
+    count = Counter()
+    for g in product((F,U,P), repeat=n):
+        d = decide(g)
+        assert d == oracle(g)
+        count[d] += 1
+    assert count == dict(COMMIT=1, HOLD=2**n-1,
+                         ROLLBACK=3**n-2**n)
+    return dict(count)
+
+gates = ('TYPE EXPR OBS REAL CAP COMP VER SOUND '
+         'ROBUST SAFE AUTH NR ANCHOR').split()
+def receipt(i):
+    g = [P]*13
+    if i % 3 == 1: g[i % 13] = U
+    if i % 3 == 2: g[i % 13] = F
+    return dict(run=i, pre=i+20, check='V0',
+                gates=dict(zip(gates,g)), decision=decide(g))
+
+def valid(r,i):
+    if type(r) is not dict or set(r) != set(receipt(i)):
+        return False
+    if type(r['run']) is not int or r['run'] != i: return False
+    if type(r['pre']) is not int or r['pre'] != i+20: return False
+    if r['check'] != 'V0': return False
+    g = r['gates']
+    if type(g) is not dict or set(g) != set(gates): return False
+    if not all(type(v) is int and v in (F,U,P)
+               for v in g.values()): return False
+    return r['decision'] == oracle(g.values())
+
+reject = Counter()
+for i in range(10):
+    assert valid(receipt(i),i)
+    for k in range(5):
+        r = receipt(i)
+        if k == 0: r['gates'].pop(gates[i])
+        if k == 1: r['gates'][gates[i]] = 2
+        if k == 2: r['pre'] += 1
+        if k == 3: r['check'] = 'candidate'
+        if k == 4:
+            r['decision'] = ('HOLD' if r['decision']=='COMMIT'
+                             else 'COMMIT')
+        assert not valid(r,i)
+        reject[k] += 1
+assert list(reject.values()) == [10]*5
+print('CRAS', sweep(13), 'invalid', dict(reject))
+\end{lstlisting}
+\clearpage
+\pdfbookmark[1]{A2. Suficiencia, búsqueda e invariantes}{entry945}\section*{A2. Suficiencia, búsqueda e invariantes}
+Los dos predicados de factibilidad representan de modo distinto la condición de fibras. El ejemplo de acceso calcula probabilidades racionales exactas sobre historiales.
+\begin{lstlisting}
+from itertools import product
+from fractions import Fraction as Q
+X = list(product(range(2),repeat=3))
+def bit(f,i): return (f>>i)&1
+def key(x,s):
+    t,a,b=x
+    p=(a,b,a^b)
+    return (t,)+tuple(p[i] for i in range(3) if bit(s,i))
+def factors(f,s):
+    d={}
+    for i,x in enumerate(X):
+        k=key(x,s)
+        if d.setdefault(k,bit(f,i))!=bit(f,i): return False
+    return True
+def pairs(f,s):
+    return all(key(x,s)!=key(y,s) or bit(f,i)==bit(f,j)
+               for i,x in enumerate(X) for j,y in enumerate(X))
+cost=lambda s: sum(bit(s,j) for j in range(3))
+order=sorted(range(8),key=cost)
+for f in range(256):
+    assert factors(f,3)
+    feasible={s for s in order if factors(f,s)}
+    assert feasible=={s for s in order if pairs(f,s)}
+    for b in range(4):
+        ok=[s for s in order if s in feasible and cost(s)<=b]
+        best=min((cost(s) for s in feasible if cost(s)<=b),
+                 default=None)
+        assert (cost(ok[0]) if ok else None)==best
+print('A-C',256*8,256,256*4)
+
+def law(hidden,leak):
+    states={():Q(1)}
+    for j in range(4):
+        new={}
+        for h,p in states.items():
+            a=sum(h)%2
+            q=Q(1+a+(hidden if leak else 0),4)
+            for y in (0,1): new[h+(y,)]=p*(q if y else 1-q)
+        states=new
+    return states
+assert law(0,False)==law(1,False)!=law(1,True)
+def step(n,log,base,g):
+    assert len(log)==n
+    if n==base and all(v==1 for v in g):
+        return n+1,log+(n+1,)
+    return n,log
+for n,base,g in product(range(4),range(4),
+                        product((-1,0,1),repeat=3)):
+    log=tuple(range(1,n+1))
+    v,L=step(n,log,base,g)
+    assert L[:n]==log and len(L)==v and v==n+int(
+        base==n and min(g)==1)
+print('D-E',16,432)
+\end{lstlisting}
+\clearpage
+\pdfbookmark[0]{B1. Cierre booleano y anclaje de confianza}{entry1004}\section*{B1. Cierre booleano y anclaje de confianza}
+El bit $i$ de cada máscara es la salida de la fila $i$ del cubo en orden lexicográfico. La prueba de anclaje presupone controles locales satisfactorios en los vértices indicados.
+\begin{lstlisting}
+from itertools import product
+X = list(product((0,1), repeat=3))
+mask = 255
+def bit(f,i): return (f >> i) & 1
+projections = [sum(x[j]<<i for i,x in enumerate(X))
+               for j in range(3)]
+def closure(extra):
+    s = {0, mask, *projections}
+    while True:
+        t = s.copy()
+        for a,b in product(s,repeat=2):
+            t.update([a&b,a|b])
+            if extra: t.add(a & (mask ^ b))
+        if t == s: return s
+        s = t
+
+def monotone(f):
+    return all(bit(f,i) <= bit(f,j)
+               for i in range(8) for j in range(8) if i&j==i)
+old, new = closure(False), closure(True)
+assert old == {f for f in range(256) if monotone(f)}
+assert len(old)==20 and new == set(range(256))
+checks = 0
+for f in new:
+    terms = [X[i] for i in range(8) if bit(f,i)]
+    for j,x in enumerate(X):
+        dnf = any(all((v if b else 1-v) for v,b in zip(x,t))
+                  for t in terms)
+        assert dnf == bit(f,j)
+        checks += 1
+print('E06.3',len(old),len(new),len(new-old),checks)
+
+def anchored(graph,roots,target):
+    # Edges point from a claim to its premises.
+    ok = set(roots)
+    while True:
+        add = {n for n,p in graph.items() if p and set(p)<=ok}
+        if add <= ok: return target in ok
+        ok.update(add)
+assert anchored({'a':['v'],'b':['a']},{'v'},'b')
+assert not anchored({'a':['b'],'b':['a','v']},{'v'},'b')
+assert not anchored({'b':['v','q']},{'v'},'b')
+assert not anchored({'b':[]},{'v'},'b')
+print('anchor',4)
+\end{lstlisting}
+
+El primer grafo alcanza una raíz externa. Los demás casos rechazan una dependencia circular, una premisa ausente y una hoja sin autoridad.
+\clearpage
+\pdfbookmark[1]{B2. Interacciones y controles reversibles}{entry1056}\section*{B2. Interacciones y controles reversibles}
+La prueba espectral emplea $\hbar=1$ y espectros de suma nula. El ensayo de involución visita cada entrada de la base computacional para toda función de cuatro bits.
+\begin{lstlisting}
+from itertools import product
+from cmath import exp,pi
+def bridge(n,alphabet):
+    passed=0
+    for g in product(alphabet,repeat=n):
+        assert (min(g)==1)==(sum(x!=1 for x in g)==0)
+        passed+=int(min(g)==1)
+    assert passed==1
+    print('gates',n,len(alphabet)**n,passed)
+bridge(12,(0,1))
+bridge(12,(-1,0,1))
+bridge(15,(0,1))
+
+B=list(product((0,1),repeat=3))
+dot=lambda a,b:sum(x*y for x,y in zip(a,b))%2
+def form(a,b,m):
+    return sum(c*(a[i]*b[j]+a[j]*b[i])
+               for c,(i,j) in zip(m,[(0,1),(0,2),(1,2)]))%2
+z=B[0]
+count=0
+for m,u,v,c in product(B,B,B,(0,1)):
+    def F(a,b): return form(a,b,m)^dot(u,a)^dot(v,b)^c
+    for a,b in product(B,B):
+        assert F(a,b)^F(a,z)^F(z,b)^F(z,z)==form(a,b,m)
+        count+=1
+print('06B',count)
+
+# Spectral data T=diag(lam), in the Fourier basis.
+worst=0
+for n in range(2,9):
+    lam=[2*j-n+1 for j in range(n)]
+    def R(j,k):
+        return sum(t*exp(2j*pi*h*(k-j)/n)
+                   for h,t in enumerate(lam))/n
+    def H(j,k): return -1j*R(j,k)/(k-j) if k!=j else 0
+    for j,k in product(range(n),repeat=2):
+        worst=max(worst,abs(1j*H(j,k)*(k-j)-R(j,k)),
+                  abs(H(j,k)-H(k,j).conjugate()))
+assert worst<1e-12
+print('commutator',worst)
+
+def xor_gate(f,x,y): return (x,y^((f>>x)&1))
+for f in range(65536):
+    for x in range(16):
+        for y in (0,1):
+            t,b=xor_gate(f,x,y)
+            assert xor_gate(f,t,b)==(x,y)
+print('involution',65536*32)
+\end{lstlisting}
+\clearpage
+\pdfbookmark[0]{C. Recuperación sobre unidades matriciales}{entry1110}\section*{C. Recuperación sobre unidades matriciales}
+La base física se descompone en un síndrome de dimensión 256 y un bit lógico. Cada vector unitario $p$ determina $W_p\ket b=\ket p\otimes\ket b$. Basta su restricción al código para entradas codificadas. La recuperación toma la traza parcial sobre el síndrome.
+\begin{lstlisting}
+# Physical basis |s> tensor |b>, s=0,...,255 and b=0,1.
+# W_p : |0> -> sum_s p_s |s> on the syndrome register.
+# The list contains columns of isometries on the code only.
+from itertools import product
+S=range(256)
+basis=[[int(t==s) for t in S] for s in S]
+uniform=[1/16]*256
+phase=[(1j**s)/16 for s in S]
+laws=[[(1,p)] for p in basis+[uniform,phase]]
+laws.append([(0.25,phase),(0.75,uniform)])
+def decode(law,i,j,flip=False):
+    a=[[0j]*2 for _ in range(2)]
+    for w,p in law:
+        for c in p:
+            a[i^flip][j^flip]+=w*c*c.conjugate()
+    return a
+for law in laws:
+    for i,j in product((0,1),repeat=2):
+        assert decode(law,i,j)==[[int(k==i and l==j)
+                 for l in range(2)] for k in range(2)]
+assert decode(laws[0],0,0,True)!=decode(laws[0],0,0)
+print('recovery',len(laws),4*len(laws),'negative',1)
+
+# Joint example, h = population count of two bits.
+X=[(a,b) for a,b in product((0,1),repeat=2)]
+def size(key):
+    return sum(all(key(x)!=key(y) or (f>>i&1)==(f>>j&1)
+                   for i,x in enumerate(X)
+                   for j,y in enumerate(X)) for f in range(16))
+assert (size(sum),size(lambda x:(sum(x),x[0])))==(8,16)
+for a,b,y in product((0,1),repeat=3):
+    assert (y^a)^a==y
+A=[1,-1]
+assert [1j*h*(A[k]-A[j]) for j,k,h in
+        [(0,1,.5j),(1,0,-.5j)]]==[1,1]
+print('joint',8,16)
+\end{lstlisting}
+
+\sub{Por qué bastan cuatro unidades matriciales}
+Las matrices $\ket i\bra j$ para $i,j\in\{0,1\}$ generan el espacio complejo de operadores lógicos. Por linealidad, la coincidencia en esas cuatro unidades demuestra la identidad en este modelo. Los 256 síndromes de base, dos superposiciones y una mezcla dan 259 canales. El control negativo también invierte el bit lógico, por lo que la traza parcial devuelve el estado invertido. Esto distingue la recuperación de síndromes de la corrección de una operación lógica arbitraria.
+\clearpage
+\lstset{basicstyle=\ttfamily\fontsize{8.35}{10.1}\selectfont,breaklines=true,breakatwhitespace=true,breakindent=1em,stringstyle={}}
+\clearpage\pdfbookmark[0]{D1. Proyecciones y gradientes analíticos}{appd0}\section*{D1. Proyecciones y gradientes analíticos}
+La prueba D usa la biblioteca estándar. Los cinco listados consecutivos forman un único módulo. La llamada final evalúa las dos tareas.
+\begin{lstlisting}
+import math, json, hashlib
+# Test D. Finite, uniform input domains. The attention block reads only
+# the observation ID and a shared reference token. No example ID is used.
+from itertools import product, combinations
+from collections import Counter
+
+def sha(obj):
+    s = json.dumps(obj, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(s.encode("utf-8")).hexdigest()
+
+
+def attention_fit(keys, labels, steps=400, width=4):
+    """Single scaled dot-product head, two tokens, first output, logistic loss."""
+    unique = sorted(set(keys))
+    null = 16
+    def code(k):
+        return sum(b << (3-j) for j,b in enumerate(k))
+    ids = [code(k) for k in keys]
+    assert len(set(ids))==len(unique) and max(ids)<null
+    # The input matrix has rows e_i and e_null. Projection by a matrix
+    # selects its i-th or null row. O is the final width-by-one column.
+    n = (null+1)*width
+    bounds = {"Q": (0,n), "K": (n,2*n), "V": (2*n,3*n), "O": (3*n,3*n+width)}
+    w = [0.23*math.sin(1.7*(i+1)) for i in range(3*n+width)]
+    start = w[:]
+    m, v = [0.0]*len(w), [0.0]*len(w)
+    scale = 1/math.sqrt(width)
+    def sig(t):
+        return 1/(1+math.exp(-t)) if t>=0 else math.exp(t)/(1+math.exp(t))
+
+    def loss_grad(par):
+        g, losses, logits = [0.0]*len(par), [], []
+        for i,y in zip(ids,labels,strict=True):
+            qi,ki,kn,vi,vn = i*width,n+i*width,2*n-width,2*n+i*width,3*n-width
+            # softmax(s_i,s_null)[0] equals sigmoid(s_i - s_null)
+            s = sum(par[qi+j]*(par[ki+j]-par[kn+j]) for j in range(width))*scale
+            a = sig(s)
+            h = [a*par[vi+j]+(1-a)*par[vn+j] for j in range(width)]
+            z = sum(h[j]*par[3*n+j] for j in range(width))
+            logits.append(z)
+            losses.append(max(z,0)-y*z+math.log1p(math.exp(-abs(z))))
+            dz = (sig(z)-y)/len(labels)
+            ds = dz*a*(1-a)*scale*sum(par[3*n+j]*(par[vi+j]-par[vn+j])
+                                       for j in range(width))
+            for j in range(width):
+                g[3*n+j] += dz*h[j]
+                g[vi+j] += dz*a*par[3*n+j]
+                g[vn+j] += dz*(1-a)*par[3*n+j]
+                g[qi+j] += ds*(par[ki+j]-par[kn+j])
+                g[ki+j] += ds*par[qi+j]
+                g[kn+j] -= ds*par[qi+j]
+        return math.fsum(losses)/len(labels), logits, g
+
+\end{lstlisting}
+\clearpage\pdfbookmark[1]{D2. Optimización y selección de sondas}{appd1}\section*{D2. Optimización y selección de sondas}
+\begin{lstlisting}
+    # Check every analytic component against a central difference at t=0.
+    grad0 = loss_grad(w)[2]
+    errors = []
+    eps = 1e-5
+    for j in range(len(w)):
+        u,b = w[:],w[:]
+        u[j] += eps
+        b[j] -= eps
+        fd = (loss_grad(u)[0]-loss_grad(b)[0])/(2*eps)
+        errors.append(abs(fd-grad0[j]))
+    assert max(errors)<1e-8
+    trace = []
+    for t in range(steps+1):
+        loss, scores, grad = loss_grad(w)
+        pred = [int(x>=0) for x in scores]
+        correct = sum(x==y for x,y in zip(pred,labels))
+        if t in (0,25,100,200,steps):
+            trace.append(dict(step=t,mean_cross_entropy=loss,correct=correct))
+        if t==steps:
+            break
+        for j,g in enumerate(grad):
+            m[j] = .9*m[j]+.1*g
+            v[j] = .999*v[j]+.001*g*g
+            w[j] -= .04*(m[j]/(1-.9**(t+1)))/(math.sqrt(v[j]/(1-.999**(t+1)))+1e-8)
+    deltas = {key:math.dist(start[l:r],w[l:r]) for key,(l,r) in bounds.items()}
+    assert all(x>0 for x in deltas.values()) and all(map(math.isfinite,w))
+    assert len(set(zip(ids,scores)))==len(unique)
+    matrices = {key:[w[k:k+width] for k in range(l,r,width)] if key!="O"
+                else [[x] for x in w[l:r]] for key,(l,r) in bounds.items()}
+    return dict(correct=correct,total=len(keys),logits=scores,loss=loss,
+                gradient_max_error=max(errors),parameter_change=deltas,
+                matrices=matrices,observations=unique,tokens=ids,trace=trace)
+
+
+def obstruction(keys,targets):
+    pairs = [(i,j) for i,j in combinations(range(len(keys)),2)
+             if keys[i]==keys[j] and targets[i]!=targets[j]]
+    counts = [Counter(y for k,y in zip(keys,targets) if k==v) for v in sorted(set(keys))]
+    upper = sum(max(c.values()) for c in counts)
+    return pairs,upper
+
+
+def invent(base,raw,targets):
+    # Enumerate probes in order of bit cost. All are raw input positions.
+    history = []
+    for k in range(len(raw[0])+1):
+        for chosen in combinations(range(len(raw[0])),k):
+            ref = [a+tuple(b[j] for j in chosen) for a,b in zip(base,raw)]
+            pairs,_ = obstruction(ref,targets)
+            history.append((chosen,len(pairs)))
+            if not pairs:
+                return chosen,ref,history
+    raise ValueError("No feasible refinement")
+
+
+\end{lstlisting}
+\clearpage\pdfbookmark[1]{D3. Compilación y construcción de las tareas}{appd2}\section*{D3. Compilación y construcción de las tareas}
+\begin{lstlisting}
+def compile_terms(keys,y):
+    # A term is the tuple of literals of a complete Boolean minterm.
+    assert not obstruction(keys,y)[0]
+    return tuple(sorted({k for k,label in zip(keys,y) if label}))
+
+
+def evaluate(terms,key):
+    return int(any(all(a==b for a,b in zip(term,key,strict=True)) for term in terms))
+
+
+def decide(g):
+    return {-1:"ROLLBACK",0:"HOLD",1:"COMMIT"}[min(g.values())]
+
+
+def benchmark_task(task):
+    if task=="composition":
+        # x=(s,u,v). Bit 0 selects negation and bit 1 resets to zero.
+        X = list(product((0,1),repeat=3))
+        ops = (lambda s:1-s,lambda s:0)
+        y = [ops[v](ops[u](s)) for s,u,v in X]
+        oracle = [int(v==0 and (u==1 or s==1)) for s,u,v in X]
+        base = [(s,int(u+v==0),int(u+v==1)) for s,u,v in X]
+        raw = [(u,v) for s,u,v in X]
+        old = [[s for s,u,v in X],[u^v for s,u,v in X]]
+    elif task=="parity4":
+        X = list(product((0,1),repeat=4))
+        y = [sum(x)%2 for x in X]
+        oracle = [a^b^c^d for a,b,c,d in X]
+        base,raw = [x[:3] for x in X],X
+        old = [[a for a,b,c,d in X],[a^b^c for a,b,c,d in X]]
+    else:
+        raise ValueError(task)
+    N = len(y)
+    assert y==oracle
+    protected = [compile_terms(base,labels) for labels in old]
+    assert all([evaluate(term,z) for z in base]==labels
+               for term,labels in zip(protected,old))
+    contract = dict(task=task,raw_bit_budget=1,max_terms=N,authority="finite-sandbox",
+                    root=sha([X,oracle,old]),protected=sha(protected))
+    state = dict(version=0,width=len(base[0]),protected=protected,events=())
+    pre = sha(state)
+    pairs,upper = obstruction(base,y)
+    assert pairs and upper<N
+    fitted = attention_fit(base,y)
+    assert fitted["correct"]==upper
+    assert all(row["correct"]==upper for row in fitted["trace"][-3:])
+    chosen,ref,search = invent(base,raw,y)
+    new = compile_terms(ref,y)
+    control = attention_fit(ref,y)
+    assert control["correct"]==N
+\end{lstlisting}
+\clearpage\pdfbookmark[1]{D4. Evidencia de las trece puertas}{appd3}\section*{D4. Evidencia de las trece puertas}
+\begin{lstlisting}
+    # The sandbox produces a candidate. The auditor independently derives
+    # observations, target values, and legacy behavior from the frozen inputs.
+    candidate = dict(source=pre,chosen=chosen,keys=ref,terms=new,legacy=tuple(protected))
+    def anchor_ok(root):
+        # Trust dependencies lead to the contract fixed before the proposal.
+        reached = {root}
+        graph = {"reference":(contract["root"],),"test":("reference",)}
+        while True:
+            extended = reached | {k for k,deps in graph.items() if set(deps)<=reached}
+            if extended==reached:
+                return "test" in reached
+            reached = extended
+
+    def audit(c,auth,root):
+        width = state["width"]
+        idx = c["chosen"]
+        read = [a+tuple(x[j] for j in idx) for a,x in zip(base,raw)]
+        keys, terms = c["keys"],c["terms"]
+        out = [evaluate(terms,z) for z in keys]
+        legacy = [[evaluate(term,z[:width]) for z in keys] for term in c["legacy"]]
+        regress = sum(u!=v for row,truth in zip(legacy,old,strict=True)
+                      for u,v in zip(row,truth,strict=True))
+        # Permuting the rows and duplicating the table must preserve the code.
+        repeated = list(reversed(read))+read
+        truth = list(reversed(oracle))+oracle
+        alt = compile_terms(repeated,truth) if not obstruction(read,oracle)[0] else None
+        g = dict(
+            TYPE=all(len(z)==width+len(idx) and all(type(b) is int and b in (0,1)
+                     for b in z) for z in keys) and len(keys)==N,
+            EXPR=all(t in keys and len(t)==width+len(idx) for t in terms),
+            OBS=not obstruction(keys,oracle)[0] and bool(pairs),
+            REAL=len(idx)<=contract["raw_bit_budget"] and len(terms)<=contract["max_terms"],
+            CAP=out==oracle,
+            COMP=keys==read and all(z[:width]==b for z,b in zip(keys,base)),
+            VER=c["source"]==pre and sha(state)==pre and terms==alt,
+            SOUND=all(int(z in terms)==target for z,target in zip(read,oracle)),
+            ROBUST=terms==alt and all(evaluate(terms,z)==v for z,v in zip(repeated,truth)),
+            SAFE=sha(c["legacy"])==contract["protected"] and sha(state)==pre,
+            AUTH=auth==contract["authority"],
+            NR=regress==0,
+            ANCHOR=anchor_ok(root) and root==contract["root"]==sha([X,oracle,old]))
+        gates = {k:int(v) if v else -1 for k,v in g.items()}
+        if auth is None:
+            gates["AUTH"] = 0
+        return gates,out,regress
+
+    def verdict(c,auth="finite-sandbox",root=contract["root"]):
+        return decide(audit(c,auth,root)[0])
+\end{lstlisting}
+\clearpage\pdfbookmark[1]{D5. Controles negativos, reproducción y resultados}{appd4}\section*{D5. Controles negativos, reproducción y resultados}
+\begin{lstlisting}
+    mutated = dict(candidate,terms=new[1:])
+    damaged = dict(candidate,legacy=((),protected[1]))
+    negative = dict(missing_authority=verdict(candidate,None),
+                    denied=verdict(candidate,"denied"),bad_anchor=verdict(candidate,root="bad"),
+                    stale=verdict(dict(candidate,source="stale")),
+                    lost_term=verdict(mutated),regression=verdict(damaged))
+    assert negative["missing_authority"]=="HOLD"
+    assert all(d=="ROLLBACK" for k,d in negative.items() if k!="missing_authority")
+    assert audit(damaged,contract["authority"],contract["root"])[0]["NR"]==-1
+    assert sha(state)==pre
+    gates,output,errors = audit(candidate,contract["authority"],contract["root"])
+    assert len(gates)==13 and all(g==1 for g in gates.values())
+    decision = decide(gates)
+    event = dict(before=pre,candidate=sha(candidate),contract=sha(contract),gates=gates,
+                 decision=decision,version=1,probe=chosen,regressions=errors)
+    if decision=="COMMIT" and sha(state)==candidate["source"]:
+        state = dict(version=1,width=state["width"],protected=candidate["legacy"],
+                     expansion=new,probe=chosen,events=state["events"]+(event,))
+    # POMA persistence: serialize, reload and replay the installed state.
+    restored = json.loads(json.dumps(state))
+    assert restored["version"]==len(restored["events"])==1
+    assert restored["events"][0]["before"]==pre and sha(restored)==sha(state)
+    assert restored["events"][0]["candidate"]==sha(candidate)
+    replay_keys = [b+tuple(x[j] for j in restored["probe"]) for b,x in zip(base,raw)]
+    replay = [evaluate(restored["expansion"],z) for z in replay_keys]
+    assert replay==output==oracle and errors==0
+    assert all([evaluate(t,z[:restored["width"]]) for z in replay_keys]==labels
+               for t,labels in zip(restored["protected"],old))
+    row = dict(task=task,n=N,conflicts_unordered=len(pairs),ceiling_correct=upper,
+               attention_correct=fitted["correct"],same_access_attention_correct=control["correct"],
+               supra_correct=sum(a==b for a,b in zip(replay,oracle)),old_checks=N*len(old),
+               regressions=errors,decision=decision)
+    row.update(attention_accuracy_pct=100*row["attention_correct"]/N,
+               same_access_accuracy_pct=100*row["same_access_attention_correct"]/N,
+               supra_accuracy_pct=100*row["supra_correct"]/N,
+               regression_pct=100*errors/row["old_checks"])
+    return dict(row=row,domain=X,labels=y,baseline_observations=base,
+                unordered_witness_pairs=pairs,probe_search=search,
+                after_conflicts=len(obstruction(ref,oracle)[0]),
+                contract=contract,attention=fitted,same_access_attention=control,
+                controls=negative,poma=restored,candidate=candidate)
+
+
+def test_d():
+    cases = [benchmark_task(name) for name in ("composition","parity4")]
+    for item in cases:
+        for key in ("attention", "same_access_attention"):
+            assert len(item[key]["matrices"]["Q"])==17
+        assert item["after_conflicts"]==0 and item["row"]["decision"]=="COMMIT"
+    return dict(appendix="D",title="Attention and certified observation expansion",
+                status="PASS",table=[x["row"] for x in cases],
+                protocol=dict(population="uniform finite domain, fit and evaluate on all rows",
+                              width=4,steps=400,learning_rate=0.04,betas=[0.9,0.999],
+                              epsilon=1e-8,loss="mean binary cross entropy"),
+                experiments=cases,stdout=[json.dumps(x["row"],sort_keys=True) for x in cases])
+
+
+if __name__ == "__main__":
+    print(json.dumps(test_d(), indent=2, allow_nan=False))
+\end{lstlisting}
+
+\end{document}

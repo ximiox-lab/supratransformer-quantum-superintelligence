@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: Please cite the accompanying research preprint when using these reference calculations.
+title: SupraTransformer and Quantum Artificial Superintelligence — Reference Verifier and Test D
+type: software
+authors:
+- family-names: Cortés-Monroy Vicencio
+  given-names: Cristóbal Adolfo
+  affiliation: XIMIOX LAB
+  orcid: https://orcid.org/0009-0008-8003-1398
+license: CC-BY-4.0
+date-released: '2026-12-24'
+abstract: SupraTransformer identifies pairs that a fixed observation merges despite different task
+  values. A conservative compiler preserves prior programs, and thirteen mandatory checks govern
+  adoption. The quantum construction uses a common witness for a refined reading, reversible control
+  and coherent recovery in a specified error space. On noncommuting composition and fourth-order
+  parity, a single optimized attention head reaches the respective observation ceilings of 75% and
+  50%. With the selected probe, the same attention architecture and the compiled program both reach
+  100% on the full finite domains. The transaction preserves 48 of 48 protected outputs.
+keywords:
+- SupraTransformer
+- quantum artificial superintelligence
+- certified representation expansion
+- observational sufficiency
+- non-compensatory verification
+- coherent recovery
+- reversible computation
+- scaled dot-product attention
+- Superinteligencia Artificial Cuántica
+- observational obstruction
+- finite synthesis
+preferred-citation:
+  type: unpublished
+  title: 'SupraTransformer and Quantum Artificial Superintelligence: Certified Representation Expansion,
+    Non-Compensatory Verification, and Coherent Recovery Under a Common Witness'
+  authors:
+  - family-names: Cortés-Monroy Vicencio
+    given-names: Cristóbal Adolfo
+    affiliation: XIMIOX LAB
+    orcid: https://orcid.org/0009-0008-8003-1398
+  year: 2026
+  month: 12
+  notes: 'XIMIOX LAB, Málaga, Spain. Bilingual research preprint. SupraTransformer y Superinteligencia
+    Artificial Cuántica: Expansión representacional certificada, verificación no compensatoria y
+    recuperación coherente bajo un testigo común.'
